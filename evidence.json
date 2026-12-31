@@ -1,0 +1,4063 @@
+{
+  "source": "SAWM, hosted Basira Cloud, Data API v1",
+  "sdk_sha256": "42aeb5c5b770493e415b59e3066dc271bac3c7923f83f250bdb3a8bd0b126641",
+  "sdk_pin_verified": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "protocol": "adaptive",
+      "result": "PASS",
+      "receipts_checked": 2,
+      "settle_seconds": 0,
+      "repeat_wait_seconds": 0,
+      "missing": [],
+      "errors": [],
+      "checks": [
+        {
+          "index": 1,
+          "at": "2026-12-31T07:10:10.392000+00:00",
+          "method": "POST",
+          "route": "entities",
+          "code": 201,
+          "user": "A",
+          "response_sha256": "48d61147cbdc1950c56708622f92744b6dfac7239e4e0f5a0bd83c8c423f87e2"
+        },
+        {
+          "index": 2,
+          "at": "2026-12-31T07:10:11.529000+00:00",
+          "method": "POST",
+          "route": "events:batch",
+          "code": 202,
+          "user": "A",
+          "response_sha256": "54480b3524d1d198de5b03f1a37991aab28d95526ce5a950a927156deba0303f",
+          "status": "pending",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 3,
+          "at": "2026-12-31T07:10:11.707000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "77fc8428be65a129161ffc6d6ff24bbea15e8c5d4acae8975014ea00c5c0fc7c",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 4,
+          "at": "2026-12-31T07:10:12.887000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "77fc8428be65a129161ffc6d6ff24bbea15e8c5d4acae8975014ea00c5c0fc7c",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 5,
+          "at": "2026-12-31T07:10:14.581000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "19795c20e7978f7b89768eb7b038818f56152780a7c9d5a2356025981177a2f4",
+          "status": "completed",
+          "accepted_count": 1,
+          "completed_count": 1
+        },
+        {
+          "index": 6,
+          "at": "2026-12-31T07:10:15.698000+00:00",
+          "method": "POST",
+          "route": "entities",
+          "code": 201,
+          "user": "B",
+          "response_sha256": "341c5e671c454fbf3c1e7f192a01acd3c167804a1a77d64075331434f7658315"
+        },
+        {
+          "index": 7,
+          "at": "2026-12-31T07:10:16.871000+00:00",
+          "method": "POST",
+          "route": "events:batch",
+          "code": 202,
+          "user": "B",
+          "response_sha256": "8f5ebdf5782c9cef0c762687dfeeb685c1efae530a5ee1b610af5c8d4758f5c8",
+          "status": "pending",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 8,
+          "at": "2026-12-31T07:10:17.072000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "e7e2c5eab54200794a35ea7916d0c1230ca6bff04d686786ea02fb004c34bf90",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 9,
+          "at": "2026-12-31T07:10:18.276000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "e7e2c5eab54200794a35ea7916d0c1230ca6bff04d686786ea02fb004c34bf90",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 10,
+          "at": "2026-12-31T07:10:19.954000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "7ebafef306fdd96501712e3c83339399338b8f33a717c7fbe71f360ef4ad7b7e",
+          "status": "completed",
+          "accepted_count": 1,
+          "completed_count": 1
+        },
+        {
+          "index": 11,
+          "at": "2026-12-31T07:10:21.180000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "f4a367cdfa0b1e0f6272fcd5b7f20f42622a04f386bee696fdad704c37ee629c",
+          "stage": "label",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 3,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 3,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "ORCHID92"
+            ],
+            [
+              "ORCHID92"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "ORCHID92"
+          ],
+          "expected": "ORCHID92",
+          "result": "PASS"
+        },
+        {
+          "index": 12,
+          "at": "2026-12-31T07:10:22.514000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "8b166a7d75fabdf08886002998f3b68c430d27c1d390a2a80cd492c728041d4c",
+          "stage": "label",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 3,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 3,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "MAPLE73"
+          ],
+          "expected": "MAPLE73",
+          "result": "PASS"
+        },
+        {
+          "index": 13,
+          "at": "2026-12-31T07:10:24.803000+00:00",
+          "method": "POST",
+          "route": "assertions",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "d0518bba9be43550e6c5cb5414a7c647a14574372dd941cbeb71af0422181e7f",
+          "status": "completed",
+          "revision": 1,
+          "claim_key": "dispatch.code",
+          "candidate_id": "dispatch.1"
+        },
+        {
+          "index": 14,
+          "at": "2026-12-31T07:10:26.862000+00:00",
+          "method": "POST",
+          "route": "assertions",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "2b19b1d733021a809da134182cb7c7ffe74aa80bfbe42b22b183d33404226d8d",
+          "status": "completed",
+          "revision": 1,
+          "claim_key": "dispatch.code",
+          "candidate_id": "dispatch.1"
+        },
+        {
+          "index": 15,
+          "at": "2026-12-31T07:10:28.281000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "0226f0dcc9a796fe26fddc29c68ed6581b740f52f2036ebe971b529e19c8cf77",
+          "stage": "initial",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "AMBER17"
+            ],
+            [
+              "ORCHID92"
+            ],
+            [
+              "ORCHID92"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "AMBER17",
+            "ORCHID92"
+          ],
+          "expected": "AMBER17",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 3478,
+          "ms_since_last_write_receipt": 1419
+        },
+        {
+          "index": 16,
+          "at": "2026-12-31T07:10:29.828000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "cea837333b51944477f6c8707356c75dbb5dc91326caebd34cfbceef3c0c63d0",
+          "stage": "initial",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "COBALT86"
+            ],
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "COBALT86",
+            "MAPLE73"
+          ],
+          "expected": "COBALT86",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 2966,
+          "ms_since_last_write_receipt": 2966
+        },
+        {
+          "index": 17,
+          "at": "2026-12-31T07:10:31.845000+00:00",
+          "method": "POST",
+          "route": "assertions",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "be86805ac83bd7365cc74ce16c2840ce6577b758da4910941ea449aa995a4b08",
+          "status": "completed",
+          "revision": 2,
+          "claim_key": "dispatch.code",
+          "candidate_id": "dispatch.2"
+        },
+        {
+          "index": 18,
+          "at": "2026-12-31T07:10:33.124000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "9e0c8459ac21f2f6f311b361fe0d1b49312c63fb1029934b335f52745977fff4",
+          "stage": "after_update",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "JADE42"
+            ],
+            [
+              "ORCHID92"
+            ],
+            [
+              "ORCHID92"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "JADE42",
+            "ORCHID92"
+          ],
+          "expected": "JADE42",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 1279,
+          "ms_since_last_write_receipt": 1279
+        },
+        {
+          "index": 19,
+          "at": "2026-12-31T07:10:34.432000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "cea837333b51944477f6c8707356c75dbb5dc91326caebd34cfbceef3c0c63d0",
+          "stage": "after_update",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "COBALT86"
+            ],
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "COBALT86",
+            "MAPLE73"
+          ],
+          "expected": "COBALT86",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 7570,
+          "ms_since_last_write_receipt": 2587
+        },
+        {
+          "index": 20,
+          "at": "2026-12-31T07:10:37.177000+00:00",
+          "method": "DELETE",
+          "route": "entities",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "55ac8032d76b1f7835bcf167a5877759e68ddb717a0da6e966c6b3f31c8a8982",
+          "status": "deleted",
+          "purge_receipt_sha256": "a4095c4a8de0974903fca5899780147dc4e4cdea5475bc5cf47818c13ef19e99"
+        },
+        {
+          "index": 21,
+          "at": "2026-12-31T07:10:37.610000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 403,
+          "user": "A",
+          "response_sha256": "d9f8403d41b3b0e8484ff18d9488113f4aed0eaed64351e574efb74d7c621b2d",
+          "stage": "after_delete",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "result": "ACCESS_DENIED_AS_EXPECTED"
+        },
+        {
+          "index": 22,
+          "at": "2026-12-31T07:10:39.268000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "cea837333b51944477f6c8707356c75dbb5dc91326caebd34cfbceef3c0c63d0",
+          "stage": "after_delete",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "COBALT86"
+            ],
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "COBALT86",
+            "MAPLE73"
+          ],
+          "expected": "COBALT86",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 12406,
+          "ms_since_last_write_receipt": 7423
+        },
+        {
+          "index": 23,
+          "at": "2026-12-31T07:10:41.973000+00:00",
+          "method": "DELETE",
+          "route": "entities",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "4aa4216fb56b9326ba2f94010fdf56d137a7183690ecc94751404e0a3557127b",
+          "status": "deleted",
+          "purge_receipt_sha256": "c125741e7bfca8d33d89558482f0bdf3c696bcc2de53390cd867ffa56bed553c"
+        }
+      ],
+      "operations_sha256": "67db86fe4df56bc9bc7b4aad8da31340bac3ca929717010384fa5d88945e99d7",
+      "remaining_mappings": 0,
+      "first_event": "2026-12-31T07:10:10.392000+00:00",
+      "last_event": "2026-12-31T07:10:41.973000+00:00",
+      "elapsed_ms": 31581,
+      "connection": "default"
+    },
+    {
+      "attempt": 2,
+      "protocol": "adaptive",
+      "result": "PASS",
+      "receipts_checked": 2,
+      "settle_seconds": 0,
+      "repeat_wait_seconds": 0,
+      "missing": [],
+      "errors": [],
+      "checks": [
+        {
+          "index": 1,
+          "at": "2026-12-31T07:10:43.802000+00:00",
+          "method": "POST",
+          "route": "entities",
+          "code": 201,
+          "user": "A",
+          "response_sha256": "dd2696adcfa2fea0178e786b5c69b16f676440cd32fb14fb97bca0dee239c280"
+        },
+        {
+          "index": 2,
+          "at": "2026-12-31T07:10:45.186000+00:00",
+          "method": "POST",
+          "route": "events:batch",
+          "code": 202,
+          "user": "A",
+          "response_sha256": "989fb6496be174cc82770a877530b285f3568c43583064c3b2392c16a92bb43e",
+          "status": "pending",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 3,
+          "at": "2026-12-31T07:10:45.385000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "4cf568efbfe00836fadddfc1ae2476a311b692a0c8e316c174e278fdb6d98f43",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 4,
+          "at": "2026-12-31T07:10:46.572000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "b9167345cade1fb4dedcfe7fa3b789e5820358b8bc95e95e5e987af86432836b",
+          "status": "completed",
+          "accepted_count": 1,
+          "completed_count": 1
+        },
+        {
+          "index": 5,
+          "at": "2026-12-31T07:10:47.686000+00:00",
+          "method": "POST",
+          "route": "entities",
+          "code": 201,
+          "user": "B",
+          "response_sha256": "49f24c380dd48a09dd863b5d9bb3836d6f8638c8970431f5aa8d7ea41ab28bc0"
+        },
+        {
+          "index": 6,
+          "at": "2026-12-31T07:10:48.830000+00:00",
+          "method": "POST",
+          "route": "events:batch",
+          "code": 202,
+          "user": "B",
+          "response_sha256": "1c72825be976b1be57b070ac79e38d3ff6ff4c69814bb301bdf8f97e75a6042d",
+          "status": "pending",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 7,
+          "at": "2026-12-31T07:10:49.043000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "42c4155de86f44e0ff448fc8c59838576a68ad59a7527320fb7c60f164727804",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 8,
+          "at": "2026-12-31T07:10:50.338000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "42c4155de86f44e0ff448fc8c59838576a68ad59a7527320fb7c60f164727804",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 9,
+          "at": "2026-12-31T07:10:52.002000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "f0ac93ce60397c031f01c173d6a9d616fb118c1ed09bf1dafd6fd6bcf5447c57",
+          "status": "completed",
+          "accepted_count": 1,
+          "completed_count": 1
+        },
+        {
+          "index": 10,
+          "at": "2026-12-31T07:10:53.171000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "3c7741d75f14d360c77ad01886fb49640ff94a00ff88ca655c2c2ef7f4e05944",
+          "stage": "label",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 3,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 3,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "ORCHID92"
+            ],
+            [
+              "ORCHID92"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "ORCHID92"
+          ],
+          "expected": "ORCHID92",
+          "result": "PASS"
+        },
+        {
+          "index": 11,
+          "at": "2026-12-31T07:10:54.309000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "2dd808f3aeeefd068a7a353d2896423d03a34816458831c05c91ad4774c00a04",
+          "stage": "label",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 3,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 3,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "MAPLE73"
+          ],
+          "expected": "MAPLE73",
+          "result": "PASS"
+        },
+        {
+          "index": 12,
+          "at": "2026-12-31T07:10:56.285000+00:00",
+          "method": "POST",
+          "route": "assertions",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "f0eb5a20a49c8c7232b44994d81333ff72d618fe0b881586c9e02076066e0902",
+          "status": "completed",
+          "revision": 1,
+          "claim_key": "dispatch.code",
+          "candidate_id": "dispatch.1"
+        },
+        {
+          "index": 13,
+          "at": "2026-12-31T07:10:58.271000+00:00",
+          "method": "POST",
+          "route": "assertions",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "c1feb637df10aa8e8bf825c2a9e67f611663a5a9bc3bf6f87b6f906810afe4f4",
+          "status": "completed",
+          "revision": 1,
+          "claim_key": "dispatch.code",
+          "candidate_id": "dispatch.1"
+        },
+        {
+          "index": 14,
+          "at": "2026-12-31T07:10:59.666000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "e1c9211e80511fd0487c7b62c4aea68f7e785431ab4fadded159806c83e73164",
+          "stage": "initial",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "AMBER17"
+            ],
+            [
+              "ORCHID92"
+            ],
+            [
+              "ORCHID92"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "AMBER17",
+            "ORCHID92"
+          ],
+          "expected": "AMBER17",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 3381,
+          "ms_since_last_write_receipt": 1395
+        },
+        {
+          "index": 15,
+          "at": "2026-12-31T07:11:01.107000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "ace74d461a3985eb97522fb563b50d057fd20b0bf30efba4a7da692e7e3723fc",
+          "stage": "initial",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "COBALT86"
+            ],
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "COBALT86",
+            "MAPLE73"
+          ],
+          "expected": "COBALT86",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 2836,
+          "ms_since_last_write_receipt": 2836
+        },
+        {
+          "index": 16,
+          "at": "2026-12-31T07:11:03.846000+00:00",
+          "method": "POST",
+          "route": "assertions",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "f3168551bc8336c55a1f680ede9fc44a44a3aa32f4a8f95e8e588cf5ab0b8b6f",
+          "status": "completed",
+          "revision": 2,
+          "claim_key": "dispatch.code",
+          "candidate_id": "dispatch.2"
+        },
+        {
+          "index": 17,
+          "at": "2026-12-31T07:11:06.057000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "cd721f49ed91383e086baa60da7e3909476e6284bbbdc5e82e0247a5b7b2b3ec",
+          "stage": "after_update",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "JADE42"
+            ],
+            [
+              "ORCHID92"
+            ],
+            [
+              "ORCHID92"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "JADE42",
+            "ORCHID92"
+          ],
+          "expected": "JADE42",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 2211,
+          "ms_since_last_write_receipt": 2211
+        },
+        {
+          "index": 18,
+          "at": "2026-12-31T07:11:07.405000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "ace74d461a3985eb97522fb563b50d057fd20b0bf30efba4a7da692e7e3723fc",
+          "stage": "after_update",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "COBALT86"
+            ],
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "COBALT86",
+            "MAPLE73"
+          ],
+          "expected": "COBALT86",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 9134,
+          "ms_since_last_write_receipt": 3559
+        },
+        {
+          "index": 19,
+          "at": "2026-12-31T07:11:10.079000+00:00",
+          "method": "DELETE",
+          "route": "entities",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "32a1d9ef7ae7a3c1dfd64decd68c8bcf5cc4695fbaef33c61f3724bfe95b4350",
+          "status": "deleted",
+          "purge_receipt_sha256": "624196764f9b48911529e151f953a340f2771c0a211329051181e8217bd1515c"
+        },
+        {
+          "index": 20,
+          "at": "2026-12-31T07:11:10.310000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 403,
+          "user": "A",
+          "response_sha256": "d9f8403d41b3b0e8484ff18d9488113f4aed0eaed64351e574efb74d7c621b2d",
+          "stage": "after_delete",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "result": "ACCESS_DENIED_AS_EXPECTED"
+        },
+        {
+          "index": 21,
+          "at": "2026-12-31T07:11:11.428000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "ace74d461a3985eb97522fb563b50d057fd20b0bf30efba4a7da692e7e3723fc",
+          "stage": "after_delete",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "COBALT86"
+            ],
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "COBALT86",
+            "MAPLE73"
+          ],
+          "expected": "COBALT86",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 13157,
+          "ms_since_last_write_receipt": 7582
+        },
+        {
+          "index": 22,
+          "at": "2026-12-31T07:11:13.917000+00:00",
+          "method": "DELETE",
+          "route": "entities",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "b44279ac4e3fd7d777d97952ec712fd57ea25354769690774a9a78e46a7914c1",
+          "status": "deleted",
+          "purge_receipt_sha256": "e9713b8664df0cdc637d8df6ca3f126db8f62b62cf72453652c768c1db0f89e4"
+        }
+      ],
+      "operations_sha256": "001107f33a27b05083c9994eab9735beb2f45651f5684fb67c4de5ca78aa79b3",
+      "remaining_mappings": 0,
+      "first_event": "2026-12-31T07:10:43.802000+00:00",
+      "last_event": "2026-12-31T07:11:13.917000+00:00",
+      "elapsed_ms": 30115,
+      "connection": "default"
+    },
+    {
+      "attempt": 3,
+      "protocol": "adaptive",
+      "result": "PASS",
+      "receipts_checked": 2,
+      "settle_seconds": 0,
+      "repeat_wait_seconds": 0,
+      "missing": [],
+      "errors": [],
+      "checks": [
+        {
+          "index": 1,
+          "at": "2026-12-31T07:11:15.526000+00:00",
+          "method": "POST",
+          "route": "entities",
+          "code": 201,
+          "user": "A",
+          "response_sha256": "8b131abf9b37b3a1dcb11aed442cf4e794ab5acb61d28d298d6ec075543b4bbd"
+        },
+        {
+          "index": 2,
+          "at": "2026-12-31T07:11:17.306000+00:00",
+          "method": "POST",
+          "route": "events:batch",
+          "code": 202,
+          "user": "A",
+          "response_sha256": "b37b3cce4e22716a3f7343f9bf0493f3bc3962f5859de8ae29c21770becaaa7a",
+          "status": "pending",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 3,
+          "at": "2026-12-31T07:11:17.590000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "4be04dfd1f09c0196232eb706621f4ed8c9470a2fb7a8a8fbb86a47130a9ec36",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 4,
+          "at": "2026-12-31T07:11:18.791000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "4be04dfd1f09c0196232eb706621f4ed8c9470a2fb7a8a8fbb86a47130a9ec36",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 5,
+          "at": "2026-12-31T07:11:20.498000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "4129af765ef72288a6366778f49ffc6bb913e00197d8bbafce0552eb695ed36a",
+          "status": "completed",
+          "accepted_count": 1,
+          "completed_count": 1
+        },
+        {
+          "index": 6,
+          "at": "2026-12-31T07:11:21.705000+00:00",
+          "method": "POST",
+          "route": "entities",
+          "code": 201,
+          "user": "B",
+          "response_sha256": "3498c4c3862f8554a098468e4a161369f77c65a008c28b32ccb0e68cefd9de26"
+        },
+        {
+          "index": 7,
+          "at": "2026-12-31T07:11:22.918000+00:00",
+          "method": "POST",
+          "route": "events:batch",
+          "code": 202,
+          "user": "B",
+          "response_sha256": "e5f98cff7a3d91fca798973a328d9a5e0191fcb674aab713155e2e1b0065077a",
+          "status": "pending",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 8,
+          "at": "2026-12-31T07:11:23.092000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "88b6dc294944e61f522b80882bbf699c82af8ab569a5c192b4d681322e7e3c9d",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 9,
+          "at": "2026-12-31T07:11:24.257000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "88b6dc294944e61f522b80882bbf699c82af8ab569a5c192b4d681322e7e3c9d",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 10,
+          "at": "2026-12-31T07:11:25.950000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "2111830d03210f7d8720501c60c33be69d002fc9ef2a7117a48ecbe8a3572820",
+          "status": "completed",
+          "accepted_count": 1,
+          "completed_count": 1
+        },
+        {
+          "index": 11,
+          "at": "2026-12-31T07:11:27.558000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "e91ee95a3a183a016a789409f31abcfa510da8e0d385873caa5fd8ad0f935e9a",
+          "stage": "label",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 3,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 3,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "ORCHID92"
+            ],
+            [
+              "ORCHID92"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "ORCHID92"
+          ],
+          "expected": "ORCHID92",
+          "result": "PASS"
+        },
+        {
+          "index": 12,
+          "at": "2026-12-31T07:11:29.420000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "c70c56060f26a9e6963f9d5031faa5ab9496f80b831503b4e6acd015b532b198",
+          "stage": "label",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 3,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 3,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "MAPLE73"
+          ],
+          "expected": "MAPLE73",
+          "result": "PASS"
+        },
+        {
+          "index": 13,
+          "at": "2026-12-31T07:11:32.743000+00:00",
+          "method": "POST",
+          "route": "assertions",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "e1bc2b2a8814117a50f98c1343899d5f98e5102ed33803f34ed8500e4f59fc30",
+          "status": "completed",
+          "revision": 1,
+          "claim_key": "dispatch.code",
+          "candidate_id": "dispatch.1"
+        },
+        {
+          "index": 14,
+          "at": "2026-12-31T07:11:35.503000+00:00",
+          "method": "POST",
+          "route": "assertions",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "ca9c60b87b3d17e369aee32ff05bc1f86b8fb1f81c1d716c9bce53707a0c8729",
+          "status": "completed",
+          "revision": 1,
+          "claim_key": "dispatch.code",
+          "candidate_id": "dispatch.1"
+        },
+        {
+          "index": 15,
+          "at": "2026-12-31T07:11:38.248000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "e86a9fd88ec2725f7a938eae29e816d02388327d0ba9cffdf43810f92c538315",
+          "stage": "initial",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "AMBER17"
+            ],
+            [
+              "ORCHID92"
+            ],
+            [
+              "ORCHID92"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "AMBER17",
+            "ORCHID92"
+          ],
+          "expected": "AMBER17",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 5505,
+          "ms_since_last_write_receipt": 2745
+        },
+        {
+          "index": 16,
+          "at": "2026-12-31T07:11:40.593000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "36683b604b71230e58d7f7a185c76a35d36bb8845e8e20ec38196f9bf82e4f86",
+          "stage": "initial",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "COBALT86"
+            ],
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "COBALT86",
+            "MAPLE73"
+          ],
+          "expected": "COBALT86",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 5090,
+          "ms_since_last_write_receipt": 5090
+        },
+        {
+          "index": 17,
+          "at": "2026-12-31T07:11:42.626000+00:00",
+          "method": "POST",
+          "route": "assertions",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "79b57c2fa3c86a7d5a2ffaba817c29f45864ac7b06642480e0bd1f5469168149",
+          "status": "completed",
+          "revision": 2,
+          "claim_key": "dispatch.code",
+          "candidate_id": "dispatch.2"
+        },
+        {
+          "index": 18,
+          "at": "2026-12-31T07:11:44.552000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "8f3539064823aa4c61e4857fa82ebdc7a742b626fe7491619ebdec3f3a96601d",
+          "stage": "after_update",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "JADE42"
+            ],
+            [
+              "ORCHID92"
+            ],
+            [
+              "ORCHID92"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "JADE42",
+            "ORCHID92"
+          ],
+          "expected": "JADE42",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 1926,
+          "ms_since_last_write_receipt": 1926
+        },
+        {
+          "index": 19,
+          "at": "2026-12-31T07:11:45.793000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "36683b604b71230e58d7f7a185c76a35d36bb8845e8e20ec38196f9bf82e4f86",
+          "stage": "after_update",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "COBALT86"
+            ],
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "COBALT86",
+            "MAPLE73"
+          ],
+          "expected": "COBALT86",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 10290,
+          "ms_since_last_write_receipt": 3167
+        },
+        {
+          "index": 20,
+          "at": "2026-12-31T07:11:48.604000+00:00",
+          "method": "DELETE",
+          "route": "entities",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "9f243a51f102ed34fdcbd5301d54e3c2f2a4d8f322d8537b14cd80d4dd8c4701",
+          "status": "deleted",
+          "purge_receipt_sha256": "5c0046e42eb91d59253828a6b821533f53296768df788671eed267b408d1a0e5"
+        },
+        {
+          "index": 21,
+          "at": "2026-12-31T07:11:48.868000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 403,
+          "user": "A",
+          "response_sha256": "d9f8403d41b3b0e8484ff18d9488113f4aed0eaed64351e574efb74d7c621b2d",
+          "stage": "after_delete",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "result": "ACCESS_DENIED_AS_EXPECTED"
+        },
+        {
+          "index": 22,
+          "at": "2026-12-31T07:11:50.382000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "36683b604b71230e58d7f7a185c76a35d36bb8845e8e20ec38196f9bf82e4f86",
+          "stage": "after_delete",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "COBALT86"
+            ],
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "COBALT86",
+            "MAPLE73"
+          ],
+          "expected": "COBALT86",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 14879,
+          "ms_since_last_write_receipt": 7756
+        },
+        {
+          "index": 23,
+          "at": "2026-12-31T07:11:54.019000+00:00",
+          "method": "DELETE",
+          "route": "entities",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "01005676893649e68b8c191ca40e415e582c1210bc7bf59fe01ef5bfdc121704",
+          "status": "deleted",
+          "purge_receipt_sha256": "8bcfaff5c53dad262ae084657866ada02916544e7ca0181acc11b91060c365c2"
+        }
+      ],
+      "operations_sha256": "894043ed33df31345af6bed6cefdb080329525a95a2d7482e86f730392879e5a",
+      "remaining_mappings": 0,
+      "first_event": "2026-12-31T07:11:15.526000+00:00",
+      "last_event": "2026-12-31T07:11:54.019000+00:00",
+      "elapsed_ms": 38493,
+      "connection": "default"
+    },
+    {
+      "attempt": 4,
+      "protocol": "adaptive",
+      "result": "PASS",
+      "receipts_checked": 2,
+      "settle_seconds": 0,
+      "repeat_wait_seconds": 0,
+      "missing": [],
+      "errors": [],
+      "checks": [
+        {
+          "index": 1,
+          "at": "2026-12-31T07:11:55.621000+00:00",
+          "method": "POST",
+          "route": "entities",
+          "code": 201,
+          "user": "A",
+          "response_sha256": "5b987d2e7307565d7d2afb6a980ed62190a5885722ff4a2c37f46f3eb0050220"
+        },
+        {
+          "index": 2,
+          "at": "2026-12-31T07:11:56.866000+00:00",
+          "method": "POST",
+          "route": "events:batch",
+          "code": 202,
+          "user": "A",
+          "response_sha256": "4d941d543625ad9b5add3413577a603c5af0f76f965c1c9d65a6a7749521690b",
+          "status": "pending",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 3,
+          "at": "2026-12-31T07:11:57.090000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "6cc35e4fb1e676c255a5a29247a607366053c31f6325951aa0705fb4b3353c4d",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 4,
+          "at": "2026-12-31T07:11:58.352000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "6cc35e4fb1e676c255a5a29247a607366053c31f6325951aa0705fb4b3353c4d",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 5,
+          "at": "2026-12-31T07:12:00.036000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "8c6e89a0332875ed18680c41193052c22eb7dd133df5e2f23979561642e0d8db",
+          "status": "completed",
+          "accepted_count": 1,
+          "completed_count": 1
+        },
+        {
+          "index": 6,
+          "at": "2026-12-31T07:12:01.356000+00:00",
+          "method": "POST",
+          "route": "entities",
+          "code": 201,
+          "user": "B",
+          "response_sha256": "f2d274f8e812ac9c47e2f6bbf5df3cd2b754fa316cf54854d40fe998a30ab01e"
+        },
+        {
+          "index": 7,
+          "at": "2026-12-31T07:12:02.874000+00:00",
+          "method": "POST",
+          "route": "events:batch",
+          "code": 202,
+          "user": "B",
+          "response_sha256": "f506e042eb16e9e17e525d52e43164f440215af256a61e929106be9296163084",
+          "status": "pending",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 8,
+          "at": "2026-12-31T07:12:03.125000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "201f36cc40ad503da8b86fc28fbaa2209fba8fad9a07087d8e992d30181e4dd0",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 9,
+          "at": "2026-12-31T07:12:04.320000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "201f36cc40ad503da8b86fc28fbaa2209fba8fad9a07087d8e992d30181e4dd0",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 10,
+          "at": "2026-12-31T07:12:06.078000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "51cd6f7b5921a9ce53a0e063fb31902980893d78a435eac91764e321b0cc81a1",
+          "status": "completed",
+          "accepted_count": 1,
+          "completed_count": 1
+        },
+        {
+          "index": 11,
+          "at": "2026-12-31T07:12:07.521000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "af57269b7ac73504b08bd3cef7e03a79c16837f5908c75d0f6b0ac292c8535c7",
+          "stage": "label",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 3,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 3,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "ORCHID92"
+            ],
+            [
+              "ORCHID92"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "ORCHID92"
+          ],
+          "expected": "ORCHID92",
+          "result": "PASS"
+        },
+        {
+          "index": 12,
+          "at": "2026-12-31T07:12:08.750000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "2eab1be9da48e561832065d1e9f064ea284a1741630fbf0a31fd6610fd139415",
+          "stage": "label",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 3,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 3,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "MAPLE73"
+          ],
+          "expected": "MAPLE73",
+          "result": "PASS"
+        },
+        {
+          "index": 13,
+          "at": "2026-12-31T07:12:10.748000+00:00",
+          "method": "POST",
+          "route": "assertions",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "2c32d1097e73305a3d5fe8f1730e2f51d3f4dd3bc40aed2ae682b69bf9507a7a",
+          "status": "completed",
+          "revision": 1,
+          "claim_key": "dispatch.code",
+          "candidate_id": "dispatch.1"
+        },
+        {
+          "index": 14,
+          "at": "2026-12-31T07:12:12.874000+00:00",
+          "method": "POST",
+          "route": "assertions",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "077b2fe3779e4f49a6f383143e736d6e320cb14f33109f029f06b3cef8df5f60",
+          "status": "completed",
+          "revision": 1,
+          "claim_key": "dispatch.code",
+          "candidate_id": "dispatch.1"
+        },
+        {
+          "index": 15,
+          "at": "2026-12-31T07:12:14.430000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "c6c4192c5154cda3cac5bf9cd3fb44765912068f2b9b10313aeaa8f1f470f310",
+          "stage": "initial",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "AMBER17"
+            ],
+            [
+              "ORCHID92"
+            ],
+            [
+              "ORCHID92"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "AMBER17",
+            "ORCHID92"
+          ],
+          "expected": "AMBER17",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 3682,
+          "ms_since_last_write_receipt": 1556
+        },
+        {
+          "index": 16,
+          "at": "2026-12-31T07:12:15.647000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "34d6354d4c349b030cbe55067e6afd94c97a9eaf35289b006436a07e3d682d5f",
+          "stage": "initial",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "COBALT86"
+            ],
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "COBALT86",
+            "MAPLE73"
+          ],
+          "expected": "COBALT86",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 2773,
+          "ms_since_last_write_receipt": 2773
+        },
+        {
+          "index": 17,
+          "at": "2026-12-31T07:12:17.839000+00:00",
+          "method": "POST",
+          "route": "assertions",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "de4039ee26156024b82578fbc1e15c9229a3ac89813678af795e4146b6a6574a",
+          "status": "completed",
+          "revision": 2,
+          "claim_key": "dispatch.code",
+          "candidate_id": "dispatch.2"
+        },
+        {
+          "index": 18,
+          "at": "2026-12-31T07:12:19.152000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "276867b9da1f9ead172a8c96eb5f09b15d3f34f66f389ac3bfc7d4a56648ea69",
+          "stage": "after_update",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "JADE42"
+            ],
+            [
+              "ORCHID92"
+            ],
+            [
+              "ORCHID92"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "JADE42",
+            "ORCHID92"
+          ],
+          "expected": "JADE42",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 1313,
+          "ms_since_last_write_receipt": 1313
+        },
+        {
+          "index": 19,
+          "at": "2026-12-31T07:12:20.596000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "34d6354d4c349b030cbe55067e6afd94c97a9eaf35289b006436a07e3d682d5f",
+          "stage": "after_update",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "COBALT86"
+            ],
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "COBALT86",
+            "MAPLE73"
+          ],
+          "expected": "COBALT86",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 7722,
+          "ms_since_last_write_receipt": 2757
+        },
+        {
+          "index": 20,
+          "at": "2026-12-31T07:12:23.562000+00:00",
+          "method": "DELETE",
+          "route": "entities",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "ffb6caa030d6dc36cd56ec0a83f24a7d7ca37bd50c21ce96eeafc733ea2d0166",
+          "status": "deleted",
+          "purge_receipt_sha256": "4d690d375cf815748c8e099a617c91d902ed9891db3307dc18f6eba1ca288772"
+        },
+        {
+          "index": 21,
+          "at": "2026-12-31T07:12:23.962000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 403,
+          "user": "A",
+          "response_sha256": "d9f8403d41b3b0e8484ff18d9488113f4aed0eaed64351e574efb74d7c621b2d",
+          "stage": "after_delete",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "result": "ACCESS_DENIED_AS_EXPECTED"
+        },
+        {
+          "index": 22,
+          "at": "2026-12-31T07:12:25.436000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "34d6354d4c349b030cbe55067e6afd94c97a9eaf35289b006436a07e3d682d5f",
+          "stage": "after_delete",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "COBALT86"
+            ],
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "COBALT86",
+            "MAPLE73"
+          ],
+          "expected": "COBALT86",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 12562,
+          "ms_since_last_write_receipt": 7597
+        },
+        {
+          "index": 23,
+          "at": "2026-12-31T07:12:28.910000+00:00",
+          "method": "DELETE",
+          "route": "entities",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "5f24cb07f42af98eaf2a5568b7d0aa9c8f229c73fa257a323f938273ecad64a4",
+          "status": "deleted",
+          "purge_receipt_sha256": "ab27fe384c7e75ca9fd8163e9586a013c17455f4ced6a8d57c1a57d2452d1939"
+        }
+      ],
+      "operations_sha256": "894e19c618cd73f0977c22e25adf6a29f0605c4b67c14e5f6b72140d67862e16",
+      "remaining_mappings": 0,
+      "first_event": "2026-12-31T07:11:55.621000+00:00",
+      "last_event": "2026-12-31T07:12:28.910000+00:00",
+      "elapsed_ms": 33289,
+      "connection": "default"
+    },
+    {
+      "attempt": 5,
+      "protocol": "adaptive",
+      "result": "PASS",
+      "receipts_checked": 2,
+      "settle_seconds": 0,
+      "repeat_wait_seconds": 0,
+      "missing": [],
+      "errors": [],
+      "checks": [
+        {
+          "index": 1,
+          "at": "2026-12-31T07:12:30.452000+00:00",
+          "method": "POST",
+          "route": "entities",
+          "code": 201,
+          "user": "A",
+          "response_sha256": "5daeb60a7adc15d84c05a7301a79b31b35f8344f4b9fc6062a7fe6ac78037c67"
+        },
+        {
+          "index": 2,
+          "at": "2026-12-31T07:12:31.698000+00:00",
+          "method": "POST",
+          "route": "events:batch",
+          "code": 202,
+          "user": "A",
+          "response_sha256": "9cb18d3f5cb8c4ed3f57a8b30d75d06b447b21429e1c59ae47db442afa4086f9",
+          "status": "pending",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 3,
+          "at": "2026-12-31T07:12:31.934000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "ea1fd27449ca21bc78ae09aaef9eb87fdc795b2be40fa7dd1470cb456a324a29",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 4,
+          "at": "2026-12-31T07:12:33.182000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "ea1fd27449ca21bc78ae09aaef9eb87fdc795b2be40fa7dd1470cb456a324a29",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 5,
+          "at": "2026-12-31T07:12:34.928000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "f9b4f189b69d73cbfd3752a147be14fdc148b8712e0ed8a1e6bf38984cb7249e",
+          "status": "completed",
+          "accepted_count": 1,
+          "completed_count": 1
+        },
+        {
+          "index": 6,
+          "at": "2026-12-31T07:12:36.364000+00:00",
+          "method": "POST",
+          "route": "entities",
+          "code": 201,
+          "user": "B",
+          "response_sha256": "03df85a422b3db6fd83a9d34aaf40d5f07b2b801e14b6b4a4534c0165d6135b3"
+        },
+        {
+          "index": 7,
+          "at": "2026-12-31T07:12:37.731000+00:00",
+          "method": "POST",
+          "route": "events:batch",
+          "code": 202,
+          "user": "B",
+          "response_sha256": "abfb08314bdf5b4d15ea317829ae8deb54306479e7272c65645e61fad5cb8158",
+          "status": "pending",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 8,
+          "at": "2026-12-31T07:12:37.983000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "48bd5a0d97d1c8a0c186885e42b6284c9f4f2fdf5fac5ee733b93d8921462cfb",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 9,
+          "at": "2026-12-31T07:12:39.240000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "48bd5a0d97d1c8a0c186885e42b6284c9f4f2fdf5fac5ee733b93d8921462cfb",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 10,
+          "at": "2026-12-31T07:12:41.080000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "f930272c70536bd28745acfca8342113b231cc35e1aca8635771401a4f684b13",
+          "status": "completed",
+          "accepted_count": 1,
+          "completed_count": 1
+        },
+        {
+          "index": 11,
+          "at": "2026-12-31T07:12:42.640000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "f5f1cd78839340e133a4d42b7d6b3950f3ff1cf0952bab0d5bddb63851a59f13",
+          "stage": "label",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 3,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 3,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "ORCHID92"
+            ],
+            [
+              "ORCHID92"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "ORCHID92"
+          ],
+          "expected": "ORCHID92",
+          "result": "PASS"
+        },
+        {
+          "index": 12,
+          "at": "2026-12-31T07:12:44.114000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "768e99bd9e87cf9e8e7d09d15637d3906dd25009ab2f8164c02b3ec7d91daaf1",
+          "stage": "label",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 3,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 3,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "MAPLE73"
+          ],
+          "expected": "MAPLE73",
+          "result": "PASS"
+        },
+        {
+          "index": 13,
+          "at": "2026-12-31T07:12:46.452000+00:00",
+          "method": "POST",
+          "route": "assertions",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "64a3143343894e5ff369ad56366382925be311bb7487f1c247ebfc464ec99efc",
+          "status": "completed",
+          "revision": 1,
+          "claim_key": "dispatch.code",
+          "candidate_id": "dispatch.1"
+        },
+        {
+          "index": 14,
+          "at": "2026-12-31T07:12:49.076000+00:00",
+          "method": "POST",
+          "route": "assertions",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "7c5e6a2e95d275c3fed5441274450a19f6966b6d80df61372b54f2be3430d53a",
+          "status": "completed",
+          "revision": 1,
+          "claim_key": "dispatch.code",
+          "candidate_id": "dispatch.1"
+        },
+        {
+          "index": 15,
+          "at": "2026-12-31T07:12:50.425000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "078afb32b3e9f66bacee48bdff5c0358ba0d331ca37fd12518a3b23be30aed6e",
+          "stage": "initial",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "AMBER17"
+            ],
+            [
+              "ORCHID92"
+            ],
+            [
+              "ORCHID92"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "AMBER17",
+            "ORCHID92"
+          ],
+          "expected": "AMBER17",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 3973,
+          "ms_since_last_write_receipt": 1349
+        },
+        {
+          "index": 16,
+          "at": "2026-12-31T07:12:51.725000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "41c6a48b2e21800839da1fda391e49e653a4eff88b991d7eda9bcfd1b1ec0c1f",
+          "stage": "initial",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "COBALT86"
+            ],
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "COBALT86",
+            "MAPLE73"
+          ],
+          "expected": "COBALT86",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 2649,
+          "ms_since_last_write_receipt": 2649
+        },
+        {
+          "index": 17,
+          "at": "2026-12-31T07:12:54.100000+00:00",
+          "method": "POST",
+          "route": "assertions",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "88c6e417be1512154e9ba880385b8d9ae9470e416a8b0b74d8b7b0442f0af1c7",
+          "status": "completed",
+          "revision": 2,
+          "claim_key": "dispatch.code",
+          "candidate_id": "dispatch.2"
+        },
+        {
+          "index": 18,
+          "at": "2026-12-31T07:12:56.204000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "fa3068d65e3a41e7f1b7e32ad728a54986ccc58c5dea10cebdf8f16caab40a99",
+          "stage": "after_update",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "JADE42"
+            ],
+            [
+              "ORCHID92"
+            ],
+            [
+              "ORCHID92"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "JADE42",
+            "ORCHID92"
+          ],
+          "expected": "JADE42",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 2104,
+          "ms_since_last_write_receipt": 2104
+        },
+        {
+          "index": 19,
+          "at": "2026-12-31T07:12:57.568000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "41c6a48b2e21800839da1fda391e49e653a4eff88b991d7eda9bcfd1b1ec0c1f",
+          "stage": "after_update",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "COBALT86"
+            ],
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "COBALT86",
+            "MAPLE73"
+          ],
+          "expected": "COBALT86",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 8492,
+          "ms_since_last_write_receipt": 3468
+        },
+        {
+          "index": 20,
+          "at": "2026-12-31T07:13:00.707000+00:00",
+          "method": "DELETE",
+          "route": "entities",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "848325bd3d7d13e631d9cfab0cfe8c91fbc13a81cdc2078e5696f13cc4a69e34",
+          "status": "deleted",
+          "purge_receipt_sha256": "46b69d77b5cc96070aabf737699107e8890864d36bb5f7387be30a62079a4db1"
+        },
+        {
+          "index": 21,
+          "at": "2026-12-31T07:13:01.027000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 403,
+          "user": "A",
+          "response_sha256": "d9f8403d41b3b0e8484ff18d9488113f4aed0eaed64351e574efb74d7c621b2d",
+          "stage": "after_delete",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "result": "ACCESS_DENIED_AS_EXPECTED"
+        },
+        {
+          "index": 22,
+          "at": "2026-12-31T07:13:02.708000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "41c6a48b2e21800839da1fda391e49e653a4eff88b991d7eda9bcfd1b1ec0c1f",
+          "stage": "after_delete",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "COBALT86"
+            ],
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "COBALT86",
+            "MAPLE73"
+          ],
+          "expected": "COBALT86",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 13632,
+          "ms_since_last_write_receipt": 8608
+        },
+        {
+          "index": 23,
+          "at": "2026-12-31T07:13:05.725000+00:00",
+          "method": "DELETE",
+          "route": "entities",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "ca6ec41aa26374098ae3511b267ed3b0854ee7027e12bbce5f54e581804ccbf3",
+          "status": "deleted",
+          "purge_receipt_sha256": "d12ae4cb4c283b880e7359cd91f15b3fd7c84ee31e61608d5439ab309b89b91e"
+        }
+      ],
+      "operations_sha256": "aa5c495c70af16489323555d8f0b88874e21fc9fc0c1c3a3d27fbe843164d91b",
+      "remaining_mappings": 0,
+      "first_event": "2026-12-31T07:12:30.452000+00:00",
+      "last_event": "2026-12-31T07:13:05.725000+00:00",
+      "elapsed_ms": 35273,
+      "connection": "close"
+    },
+    {
+      "attempt": 6,
+      "protocol": "adaptive",
+      "result": "PASS",
+      "receipts_checked": 2,
+      "settle_seconds": 0,
+      "repeat_wait_seconds": 0,
+      "missing": [],
+      "errors": [],
+      "checks": [
+        {
+          "index": 1,
+          "at": "2026-12-31T07:13:07.723000+00:00",
+          "method": "POST",
+          "route": "entities",
+          "code": 201,
+          "user": "A",
+          "response_sha256": "42ed6f7c0b382501423e8a138832458f7e014207e695797cb019063e52aeba4d"
+        },
+        {
+          "index": 2,
+          "at": "2026-12-31T07:13:09.192000+00:00",
+          "method": "POST",
+          "route": "events:batch",
+          "code": 202,
+          "user": "A",
+          "response_sha256": "b55aaa428a16975b5384f67d9075058fb1d400a6aa853ff4fe7995e385d4d639",
+          "status": "pending",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 3,
+          "at": "2026-12-31T07:13:09.463000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "41c22ad80077fd6841f9d42da4b18f734b9da6632bd23c9657fcf7d6f012e0d3",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 4,
+          "at": "2026-12-31T07:13:10.718000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "41c22ad80077fd6841f9d42da4b18f734b9da6632bd23c9657fcf7d6f012e0d3",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 5,
+          "at": "2026-12-31T07:13:12.475000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "3e940931e8961ee75cf6a59eff31a37784b616fa7005b3d5ba87559758cf3905",
+          "status": "completed",
+          "accepted_count": 1,
+          "completed_count": 1
+        },
+        {
+          "index": 6,
+          "at": "2026-12-31T07:13:13.989000+00:00",
+          "method": "POST",
+          "route": "entities",
+          "code": 201,
+          "user": "B",
+          "response_sha256": "852011c74e07a9b2e99a739109f49140b94416fcd2846af714bc91f731542f0c"
+        },
+        {
+          "index": 7,
+          "at": "2026-12-31T07:13:15.344000+00:00",
+          "method": "POST",
+          "route": "events:batch",
+          "code": 202,
+          "user": "B",
+          "response_sha256": "d8f884243727ec5a9feef10555365b6ea7549863b3a83025e0b84cb845babcbe",
+          "status": "pending",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 8,
+          "at": "2026-12-31T07:13:15.581000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "2b2329907662eb7f32b52212beb543e5876544ca6b632a8953f29e7f8d11b16f",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 9,
+          "at": "2026-12-31T07:13:16.837000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "2b2329907662eb7f32b52212beb543e5876544ca6b632a8953f29e7f8d11b16f",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 10,
+          "at": "2026-12-31T07:13:18.573000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "b8e59bae8e4a9bd2ddae649e0c6d95eb2708497a124ebcd44ba0dace59db137d",
+          "status": "completed",
+          "accepted_count": 1,
+          "completed_count": 1
+        },
+        {
+          "index": 11,
+          "at": "2026-12-31T07:13:19.893000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "30fd049e9e8e5c7aa713bd7b7dac7b7def0c10af6182877428609e8940e99ac9",
+          "stage": "label",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 3,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 3,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "ORCHID92"
+            ],
+            [
+              "ORCHID92"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "ORCHID92"
+          ],
+          "expected": "ORCHID92",
+          "result": "PASS"
+        },
+        {
+          "index": 12,
+          "at": "2026-12-31T07:13:21.491000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "e49c627b2ecf676b860dad88efab9d3d5eb5f5b938298acf0c3d4998fb72bbaa",
+          "stage": "label",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 3,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 3,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "MAPLE73"
+          ],
+          "expected": "MAPLE73",
+          "result": "PASS"
+        },
+        {
+          "index": 13,
+          "at": "2026-12-31T07:13:23.326000+00:00",
+          "method": "POST",
+          "route": "assertions",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "f0822fb8b19ac175c57aa020499b361b02f28e93593b94a232ad59f6b20120ae",
+          "status": "completed",
+          "revision": 1,
+          "claim_key": "dispatch.code",
+          "candidate_id": "dispatch.1"
+        },
+        {
+          "index": 14,
+          "at": "2026-12-31T07:13:25.124000+00:00",
+          "method": "POST",
+          "route": "assertions",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "d4b4e43b2c3b4287b777269cc170f291e97ddc09e635c2da6a2b668261aabe3f",
+          "status": "completed",
+          "revision": 1,
+          "claim_key": "dispatch.code",
+          "candidate_id": "dispatch.1"
+        },
+        {
+          "index": 15,
+          "at": "2026-12-31T07:13:26.650000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "ea909dc23f647f86e6e158e7fe9a74841fdb833eab755295916fdbf8757c475b",
+          "stage": "initial",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "AMBER17"
+            ],
+            [
+              "ORCHID92"
+            ],
+            [
+              "ORCHID92"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "AMBER17",
+            "ORCHID92"
+          ],
+          "expected": "AMBER17",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 3324,
+          "ms_since_last_write_receipt": 1526
+        },
+        {
+          "index": 16,
+          "at": "2026-12-31T07:13:28.068000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "a2c99fc3b5f96f11396077873253f54537022694de06254177a297c602071042",
+          "stage": "initial",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "COBALT86"
+            ],
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "COBALT86",
+            "MAPLE73"
+          ],
+          "expected": "COBALT86",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 2944,
+          "ms_since_last_write_receipt": 2944
+        },
+        {
+          "index": 17,
+          "at": "2026-12-31T07:13:30.342000+00:00",
+          "method": "POST",
+          "route": "assertions",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "c5fba6c58432f288e1831c9e3ee75cde11667ab38342cdc991d5f09640b2fb41",
+          "status": "completed",
+          "revision": 2,
+          "claim_key": "dispatch.code",
+          "candidate_id": "dispatch.2"
+        },
+        {
+          "index": 18,
+          "at": "2026-12-31T07:13:31.947000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "20b123d3f0253acbf623352257a642fbaec2e3832c398e749f75543e5068c2bc",
+          "stage": "after_update",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "JADE42"
+            ],
+            [
+              "ORCHID92"
+            ],
+            [
+              "ORCHID92"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "JADE42",
+            "ORCHID92"
+          ],
+          "expected": "JADE42",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 1605,
+          "ms_since_last_write_receipt": 1605
+        },
+        {
+          "index": 19,
+          "at": "2026-12-31T07:13:33.212000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "a2c99fc3b5f96f11396077873253f54537022694de06254177a297c602071042",
+          "stage": "after_update",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "COBALT86"
+            ],
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "COBALT86",
+            "MAPLE73"
+          ],
+          "expected": "COBALT86",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 8088,
+          "ms_since_last_write_receipt": 2870
+        },
+        {
+          "index": 20,
+          "at": "2026-12-31T07:13:36.120000+00:00",
+          "method": "DELETE",
+          "route": "entities",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "ce04849b7a6c1b940157483a9c64fecdf9a5950c4a6a7f12a0b6545d6ec1384a",
+          "status": "deleted",
+          "purge_receipt_sha256": "6e554bfdf551c7e4d8bd9fb0462db285cead26a7ce87daa5dd12eed2cbb971b4"
+        },
+        {
+          "index": 21,
+          "at": "2026-12-31T07:13:36.470000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 403,
+          "user": "A",
+          "response_sha256": "d9f8403d41b3b0e8484ff18d9488113f4aed0eaed64351e574efb74d7c621b2d",
+          "stage": "after_delete",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "result": "ACCESS_DENIED_AS_EXPECTED"
+        },
+        {
+          "index": 22,
+          "at": "2026-12-31T07:13:37.819000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "a2c99fc3b5f96f11396077873253f54537022694de06254177a297c602071042",
+          "stage": "after_delete",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "COBALT86"
+            ],
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "COBALT86",
+            "MAPLE73"
+          ],
+          "expected": "COBALT86",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 12695,
+          "ms_since_last_write_receipt": 7477
+        },
+        {
+          "index": 23,
+          "at": "2026-12-31T07:13:40.271000+00:00",
+          "method": "DELETE",
+          "route": "entities",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "8e5ad0a5ea333c8f5a24469c6ee10741b98aea2f0072e174977f597add3505df",
+          "status": "deleted",
+          "purge_receipt_sha256": "8d4208b8c4e031704f195d032ef928a194a7b9fdb3083cfe2b26a601fdb19f8c"
+        }
+      ],
+      "operations_sha256": "38cef7142cc728627c066abb429a69246f6228ff201fe7fae1814ad4f8754c18",
+      "remaining_mappings": 0,
+      "first_event": "2026-12-31T07:13:07.723000+00:00",
+      "last_event": "2026-12-31T07:13:40.271000+00:00",
+      "elapsed_ms": 32548,
+      "connection": "close"
+    },
+    {
+      "attempt": 7,
+      "protocol": "adaptive",
+      "result": "PASS",
+      "receipts_checked": 2,
+      "settle_seconds": 0,
+      "repeat_wait_seconds": 0,
+      "missing": [],
+      "errors": [],
+      "checks": [
+        {
+          "index": 1,
+          "at": "2026-12-31T07:13:42.057000+00:00",
+          "method": "POST",
+          "route": "entities",
+          "code": 201,
+          "user": "A",
+          "response_sha256": "f84f1b1aefaafd818fe81772708b6bd476439f8a9c074578a2535e315c25ea6e"
+        },
+        {
+          "index": 2,
+          "at": "2026-12-31T07:13:43.419000+00:00",
+          "method": "POST",
+          "route": "events:batch",
+          "code": 202,
+          "user": "A",
+          "response_sha256": "a88fe652018e61b9d3b9e831eb14ade1c1438d1d7f6667c406e4d5aec311aff7",
+          "status": "pending",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 3,
+          "at": "2026-12-31T07:13:43.677000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "404d8e24b47c9e7eaa1912ae4c884a3bff3cb154fafb8c866ff4bba40a1e7f7e",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 4,
+          "at": "2026-12-31T07:13:44.916000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "404d8e24b47c9e7eaa1912ae4c884a3bff3cb154fafb8c866ff4bba40a1e7f7e",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 5,
+          "at": "2026-12-31T07:13:46.645000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "91bfad1e2aed8168ca28f00ca80bedd2c3ee80cf1b6e9c68f7c87694ae0ec0d2",
+          "status": "completed",
+          "accepted_count": 1,
+          "completed_count": 1
+        },
+        {
+          "index": 6,
+          "at": "2026-12-31T07:13:48.046000+00:00",
+          "method": "POST",
+          "route": "entities",
+          "code": 201,
+          "user": "B",
+          "response_sha256": "f7dfb17015e2866ebcf84ba42d053e4cd93b06e1de715a20e6e70041e0562438"
+        },
+        {
+          "index": 7,
+          "at": "2026-12-31T07:13:49.676000+00:00",
+          "method": "POST",
+          "route": "events:batch",
+          "code": 202,
+          "user": "B",
+          "response_sha256": "ef6b895567304bab8a5e9339f7aaf565d862c63642c74c2dd147caaa3f8ca9ea",
+          "status": "pending",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 8,
+          "at": "2026-12-31T07:13:49.894000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "05425fcc2181f177048352626b55f84a0bb182c3d07cb29e85ef4d1a769bfa7e",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 9,
+          "at": "2026-12-31T07:13:51.119000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "05425fcc2181f177048352626b55f84a0bb182c3d07cb29e85ef4d1a769bfa7e",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 10,
+          "at": "2026-12-31T07:13:52.864000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "f1ed9644ddbbc66bcd81d9671875eafb66378bcfd38b6b9cad1bc770fb5ff7b5",
+          "status": "completed",
+          "accepted_count": 1,
+          "completed_count": 1
+        },
+        {
+          "index": 11,
+          "at": "2026-12-31T07:13:54.401000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "c13eb2b765d43eb33a44b1f6a222c0bec50d5c0e4bfb4b273b24cc988aede486",
+          "stage": "label",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 3,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 3,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "ORCHID92"
+            ],
+            [
+              "ORCHID92"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "ORCHID92"
+          ],
+          "expected": "ORCHID92",
+          "result": "PASS"
+        },
+        {
+          "index": 12,
+          "at": "2026-12-31T07:13:56.024000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "e0b10052c167c3da2b8d815f24616bd535e0666af71e9aec91dde2e1bb9f4672",
+          "stage": "label",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 3,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 3,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "MAPLE73"
+          ],
+          "expected": "MAPLE73",
+          "result": "PASS"
+        },
+        {
+          "index": 13,
+          "at": "2026-12-31T07:13:57.962000+00:00",
+          "method": "POST",
+          "route": "assertions",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "23b73533f36348122e722bb81d12cf1e894e721c463a5e37788e34f7e6bcf751",
+          "status": "completed",
+          "revision": 1,
+          "claim_key": "dispatch.code",
+          "candidate_id": "dispatch.1"
+        },
+        {
+          "index": 14,
+          "at": "2026-12-31T07:13:59.625000+00:00",
+          "method": "POST",
+          "route": "assertions",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "1b0bec3514bda3efbacedf8ba5eb5348af9cdf72b7eec52e79a216ca957fe9ab",
+          "status": "completed",
+          "revision": 1,
+          "claim_key": "dispatch.code",
+          "candidate_id": "dispatch.1"
+        },
+        {
+          "index": 15,
+          "at": "2026-12-31T07:14:01.067000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "9092ea155a3ca1ea88bec861645302842f734c7ab1b39706839f18d2a65886f2",
+          "stage": "initial",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "AMBER17"
+            ],
+            [
+              "ORCHID92"
+            ],
+            [
+              "ORCHID92"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "AMBER17",
+            "ORCHID92"
+          ],
+          "expected": "AMBER17",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 3105,
+          "ms_since_last_write_receipt": 1442
+        },
+        {
+          "index": 16,
+          "at": "2026-12-31T07:14:02.973000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "3ef84481bb378d655842f0dccea31fca55bfdd03858ae6745ed8eab77ab88796",
+          "stage": "initial",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "COBALT86"
+            ],
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "COBALT86",
+            "MAPLE73"
+          ],
+          "expected": "COBALT86",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 3348,
+          "ms_since_last_write_receipt": 3348
+        },
+        {
+          "index": 17,
+          "at": "2026-12-31T07:14:05.258000+00:00",
+          "method": "POST",
+          "route": "assertions",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "a52ff0e38d7ef57a7720f68c1ed0297824f097fb37c4c562ac5f2911cafd66de",
+          "status": "completed",
+          "revision": 2,
+          "claim_key": "dispatch.code",
+          "candidate_id": "dispatch.2"
+        },
+        {
+          "index": 18,
+          "at": "2026-12-31T07:14:07.360000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "967d6dd85ff16a5d1bc7cf47eea73023e5db63c75820b7fe8bb3abe39ecc6cad",
+          "stage": "after_update",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "JADE42"
+            ],
+            [
+              "ORCHID92"
+            ],
+            [
+              "ORCHID92"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "JADE42",
+            "ORCHID92"
+          ],
+          "expected": "JADE42",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 2102,
+          "ms_since_last_write_receipt": 2102
+        },
+        {
+          "index": 19,
+          "at": "2026-12-31T07:14:08.633000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "3ef84481bb378d655842f0dccea31fca55bfdd03858ae6745ed8eab77ab88796",
+          "stage": "after_update",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "COBALT86"
+            ],
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "COBALT86",
+            "MAPLE73"
+          ],
+          "expected": "COBALT86",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 9008,
+          "ms_since_last_write_receipt": 3375
+        },
+        {
+          "index": 20,
+          "at": "2026-12-31T07:14:11.383000+00:00",
+          "method": "DELETE",
+          "route": "entities",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "95d46a64a9038365299a850e30425af88eb86cd42f2e36de88a64c2e47ab65de",
+          "status": "deleted",
+          "purge_receipt_sha256": "d8808bd71b41456c5f30275d9fe6be85ddc5a3b40cbb08db829b9ffc3f9ff0ca"
+        },
+        {
+          "index": 21,
+          "at": "2026-12-31T07:14:11.756000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 403,
+          "user": "A",
+          "response_sha256": "d9f8403d41b3b0e8484ff18d9488113f4aed0eaed64351e574efb74d7c621b2d",
+          "stage": "after_delete",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "result": "ACCESS_DENIED_AS_EXPECTED"
+        },
+        {
+          "index": 22,
+          "at": "2026-12-31T07:14:13.052000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "3ef84481bb378d655842f0dccea31fca55bfdd03858ae6745ed8eab77ab88796",
+          "stage": "after_delete",
+          "mode": "adaptive",
+          "request_fields_logged": true,
+          "requested_depth": "adaptive",
+          "sent_limit": false,
+          "sent_max_depth": false,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "depth_mode": "adaptive",
+          "depth_reached": 4,
+          "depth_cap": 320,
+          "has_more": false,
+          "beyond_depth": false,
+          "page_offset": 0,
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "COBALT86"
+            ],
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "COBALT86",
+            "MAPLE73"
+          ],
+          "expected": "COBALT86",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 13427,
+          "ms_since_last_write_receipt": 7794
+        },
+        {
+          "index": 23,
+          "at": "2026-12-31T07:14:15.567000+00:00",
+          "method": "DELETE",
+          "route": "entities",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "24bd9b6d06b4a8b4ce9156528f0d56bb8ae3f1377acc665fe9f4dc773ef6e684",
+          "status": "deleted",
+          "purge_receipt_sha256": "cadf82b6ed8628e96938e46d4cb842a811503633ad86a51c5b3754fbc67b5f8f"
+        }
+      ],
+      "operations_sha256": "bbd6d3acb334bc89592f2cd81caef99adb06a7587ed6208587645763f76f39af",
+      "remaining_mappings": 0,
+      "first_event": "2026-12-31T07:13:42.057000+00:00",
+      "last_event": "2026-12-31T07:14:15.567000+00:00",
+      "elapsed_ms": 33510,
+      "connection": "close"
+    },
+    {
+      "attempt": 8,
+      "protocol": "fixed",
+      "result": "PASS",
+      "receipts_checked": 2,
+      "settle_seconds": 0,
+      "repeat_wait_seconds": 0,
+      "missing": [],
+      "errors": [],
+      "checks": [
+        {
+          "index": 1,
+          "at": "2026-12-31T07:14:17.534000+00:00",
+          "method": "POST",
+          "route": "entities",
+          "code": 201,
+          "user": "A",
+          "response_sha256": "e214aae858385888d02e58a53683dec95e383541283faef77206e8cd72cc70a9"
+        },
+        {
+          "index": 2,
+          "at": "2026-12-31T07:14:19.006000+00:00",
+          "method": "POST",
+          "route": "events:batch",
+          "code": 202,
+          "user": "A",
+          "response_sha256": "ff84572fb2238286286e5a0a9dc1c2b56d9ba2fa21ab4b744571330eabb9129e",
+          "status": "pending",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 3,
+          "at": "2026-12-31T07:14:19.214000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "ffca671fd9fa1cde7872f2b838cf329e29e8b5adbc69bdd0fb25d701bcf15999",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 4,
+          "at": "2026-12-31T07:14:20.403000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "ffca671fd9fa1cde7872f2b838cf329e29e8b5adbc69bdd0fb25d701bcf15999",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 5,
+          "at": "2026-12-31T07:14:22.113000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "dfff53adb3b8ffcadf8f76da85f6d2e321204efbf2199ac323141fb0137d19d1",
+          "status": "completed",
+          "accepted_count": 1,
+          "completed_count": 1
+        },
+        {
+          "index": 6,
+          "at": "2026-12-31T07:14:23.679000+00:00",
+          "method": "POST",
+          "route": "entities",
+          "code": 201,
+          "user": "B",
+          "response_sha256": "c84c6962a8be5166cbf00c2353c6749d3d545154118393668c4db6dcf9b157c3"
+        },
+        {
+          "index": 7,
+          "at": "2026-12-31T07:14:24.782000+00:00",
+          "method": "POST",
+          "route": "events:batch",
+          "code": 202,
+          "user": "B",
+          "response_sha256": "381597cdf16170e3461f056fe5370adf2b80b8f6897f5c5d322de206641cff39",
+          "status": "pending",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 8,
+          "at": "2026-12-31T07:14:24.984000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "7da169ee54216c7e7a9a1f9c1de53f9ef1a300fcf1637f91561904e842addca6",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 9,
+          "at": "2026-12-31T07:14:26.156000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "7da169ee54216c7e7a9a1f9c1de53f9ef1a300fcf1637f91561904e842addca6",
+          "status": "processing",
+          "accepted_count": 1,
+          "completed_count": 0
+        },
+        {
+          "index": 10,
+          "at": "2026-12-31T07:14:27.840000+00:00",
+          "method": "GET",
+          "route": "jobs",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "b0307bfb18d212bb9252fe27fd56b31827834b2cb62e2e91b4f20ef8347bd477",
+          "status": "completed",
+          "accepted_count": 1,
+          "completed_count": 1
+        },
+        {
+          "index": 11,
+          "at": "2026-12-31T07:14:29.325000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "ea14e31e9bbafb10c825cd6d586357d6caf54ea5b4ec2792e04037ba9702a751",
+          "stage": "label",
+          "mode": "fixed",
+          "request_fields_logged": true,
+          "requested_depth": null,
+          "sent_limit": true,
+          "sent_max_depth": false,
+          "requested_limit": 5,
+          "count": 3,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "ORCHID92"
+            ],
+            [
+              "ORCHID92"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "ORCHID92"
+          ],
+          "expected": "ORCHID92",
+          "result": "PASS"
+        },
+        {
+          "index": 12,
+          "at": "2026-12-31T07:14:30.454000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "b73c25c3d3ce23880e8add7c866d5bdd485124e05881443e0766afc55c993301",
+          "stage": "label",
+          "mode": "fixed",
+          "request_fields_logged": true,
+          "requested_depth": null,
+          "sent_limit": true,
+          "sent_max_depth": false,
+          "requested_limit": 5,
+          "count": 3,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "MAPLE73"
+          ],
+          "expected": "MAPLE73",
+          "result": "PASS"
+        },
+        {
+          "index": 13,
+          "at": "2026-12-31T07:14:32.052000+00:00",
+          "method": "POST",
+          "route": "assertions",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "e708147558693ce78174eb85aa62fff5c5cc67d3b5ea4ae47b1ccac50ac19824",
+          "status": "completed",
+          "revision": 1,
+          "claim_key": "dispatch.code",
+          "candidate_id": "dispatch.1"
+        },
+        {
+          "index": 14,
+          "at": "2026-12-31T07:14:33.824000+00:00",
+          "method": "POST",
+          "route": "assertions",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "728742eae542d20bd7a6abe086d2652c750a81cb846543207e52468e51757988",
+          "status": "completed",
+          "revision": 1,
+          "claim_key": "dispatch.code",
+          "candidate_id": "dispatch.1"
+        },
+        {
+          "index": 15,
+          "at": "2026-12-31T07:14:34.983000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "9b0f3d20be7eb518ff2723b2ad3c5e8cd5197e5d50c1697a7726fe917e93a12a",
+          "stage": "initial",
+          "mode": "fixed",
+          "request_fields_logged": true,
+          "requested_depth": null,
+          "sent_limit": true,
+          "sent_max_depth": false,
+          "requested_limit": 5,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-v2-exact",
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "AMBER17"
+            ],
+            [
+              "ORCHID92"
+            ],
+            [
+              "ORCHID92"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "AMBER17",
+            "ORCHID92"
+          ],
+          "expected": "AMBER17",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 2931,
+          "ms_since_last_write_receipt": 1159
+        },
+        {
+          "index": 16,
+          "at": "2026-12-31T07:14:36.213000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "536e433940e85b93abaeaa7b9cf1faeb350687b7dfb26d6475938f2fa47bde14",
+          "stage": "initial",
+          "mode": "fixed",
+          "request_fields_logged": true,
+          "requested_depth": null,
+          "sent_limit": true,
+          "sent_max_depth": false,
+          "requested_limit": 5,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "COBALT86"
+            ],
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "COBALT86",
+            "MAPLE73"
+          ],
+          "expected": "COBALT86",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 2389,
+          "ms_since_last_write_receipt": 2389
+        },
+        {
+          "index": 17,
+          "at": "2026-12-31T07:14:38.210000+00:00",
+          "method": "POST",
+          "route": "assertions",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "f25952de0889966e0e11842feb65954bf09957024801f4acf317adb9f75e5a60",
+          "status": "completed",
+          "revision": 2,
+          "claim_key": "dispatch.code",
+          "candidate_id": "dispatch.2"
+        },
+        {
+          "index": 18,
+          "at": "2026-12-31T07:14:39.898000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "8e69549b6d9c86f3024a628aa4f979d97bfbbf9739664b81acdae30e60975475",
+          "stage": "after_update",
+          "mode": "fixed",
+          "request_fields_logged": true,
+          "requested_depth": null,
+          "sent_limit": true,
+          "sent_max_depth": false,
+          "requested_limit": 5,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-v2-exact",
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "JADE42"
+            ],
+            [
+              "ORCHID92"
+            ],
+            [
+              "ORCHID92"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "JADE42",
+            "ORCHID92"
+          ],
+          "expected": "JADE42",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 1688,
+          "ms_since_last_write_receipt": 1688
+        },
+        {
+          "index": 19,
+          "at": "2026-12-31T07:14:41.077000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "536e433940e85b93abaeaa7b9cf1faeb350687b7dfb26d6475938f2fa47bde14",
+          "stage": "after_update",
+          "mode": "fixed",
+          "request_fields_logged": true,
+          "requested_depth": null,
+          "sent_limit": true,
+          "sent_max_depth": false,
+          "requested_limit": 5,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "COBALT86"
+            ],
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "COBALT86",
+            "MAPLE73"
+          ],
+          "expected": "COBALT86",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 7253,
+          "ms_since_last_write_receipt": 2867
+        },
+        {
+          "index": 20,
+          "at": "2026-12-31T07:14:43.829000+00:00",
+          "method": "DELETE",
+          "route": "entities",
+          "code": 200,
+          "user": "A",
+          "response_sha256": "09e968febd2d841a50972adb0ddd9611511238547223935c47ab4343aaab22b6",
+          "status": "deleted",
+          "purge_receipt_sha256": "d8c6faf0676445b5ca347f8a1c2d87ac3e484c1ef29cc95b909efc17e70279a1"
+        },
+        {
+          "index": 21,
+          "at": "2026-12-31T07:14:44.199000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 403,
+          "user": "A",
+          "response_sha256": "d9f8403d41b3b0e8484ff18d9488113f4aed0eaed64351e574efb74d7c621b2d",
+          "stage": "after_delete",
+          "mode": "fixed",
+          "request_fields_logged": true,
+          "requested_depth": null,
+          "sent_limit": true,
+          "sent_max_depth": false,
+          "requested_limit": 5,
+          "result": "ACCESS_DENIED_AS_EXPECTED"
+        },
+        {
+          "index": 22,
+          "at": "2026-12-31T07:14:45.515000+00:00",
+          "method": "POST",
+          "route": "recall",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "536e433940e85b93abaeaa7b9cf1faeb350687b7dfb26d6475938f2fa47bde14",
+          "stage": "after_delete",
+          "mode": "fixed",
+          "request_fields_logged": true,
+          "requested_depth": null,
+          "sent_limit": true,
+          "sent_max_depth": false,
+          "requested_limit": 5,
+          "count": 4,
+          "flashback": false,
+          "memory_engine": "basira-hybrid",
+          "all_hits_verified": true,
+          "values_at_each_rank": [
+            [
+              "COBALT86"
+            ],
+            [
+              "MAPLE73"
+            ],
+            [
+              "MAPLE73"
+            ],
+            []
+          ],
+          "markers_in_recall": [
+            "COBALT86",
+            "MAPLE73"
+          ],
+          "expected": "COBALT86",
+          "result": "PASS",
+          "ms_since_user_write_receipt": 11691,
+          "ms_since_last_write_receipt": 7305
+        },
+        {
+          "index": 23,
+          "at": "2026-12-31T07:14:47.944000+00:00",
+          "method": "DELETE",
+          "route": "entities",
+          "code": 200,
+          "user": "B",
+          "response_sha256": "0fabe88bd945f91e9d5f9957eb48735fbb2d4b31060238e60fb99befccc3050e",
+          "status": "deleted",
+          "purge_receipt_sha256": "4b0e43e7f2e2289a959d3e1db0d1191b7a61348090fc11fbe11f28cf6dc6a19e"
+        }
+      ],
+      "operations_sha256": "4514e8fb19993d5294cdb06343b1606682f3f859ff8782e421880acd63cb65a2",
+      "remaining_mappings": 0,
+      "first_event": "2026-12-31T07:14:17.534000+00:00",
+      "last_event": "2026-12-31T07:14:47.944000+00:00",
+      "elapsed_ms": 30410,
+      "connection": "default"
+    }
+  ],
+  "note": "UTC times record response receipt. HTTP connection settings come from the client harness. SHA-256 digests refer to privately retained records.",
+  "result": "PASS",
+  "start_utc": "2026-12-31T07:10:10.392000+00:00",
+  "end_utc": "2026-12-31T07:14:47.944000+00:00",
+  "service_release": "Basira Cloud 366, per SAWM deployment records",
+  "sdk_version": "1.3.1"
+}

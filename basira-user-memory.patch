@@ -1,0 +1,1025 @@
+diff --git a/docs/user_memory/README.md b/docs/user_memory/README.md
+index d0596a8..bd34e4c 100644
+--- a/docs/user_memory/README.md
++++ b/docs/user_memory/README.md
+@@ -280,6 +280,7 @@ Supported backend keys are:
+ | `aimemorybook` | [AI-Memory-Book setup and run configuration](./aimemorybook.md) |
+ | `loom` | [ClickHouse Loom setup and run configuration](./loom.md) |
+ | `kyb` | [KYB 0.10.10 self-hosted setup and run configuration](./kyb.md) |
++| `basira` | [Basira hosted User Memory setup and two-user check](./basira.md) |
+ 
+ Follow the [adapter checklist](../../CONTRIBUTING.md#adding-a-user-memory-adapter)
+ for integration, configuration, isolation, and testing, and the
+diff --git a/docs/user_memory/README_zh.md b/docs/user_memory/README_zh.md
+index f40684b..b5702b3 100644
+--- a/docs/user_memory/README_zh.md
++++ b/docs/user_memory/README_zh.md
+@@ -264,6 +264,7 @@ LongMemEval、BEAM、PersonaMem v2 和 HaluMem 支持 `--streaming 1`，
+ | `aimemorybook` | [AI-Memory-Book 安装与运行配置](./aimemorybook_zh.md) |
+ | `loom` | [ClickHouse Loom 安装与运行配置](./loom.md) |
+ | `kyb` | [KYB 0.10.10 自托管安装与运行配置](./kyb_zh.md) |
++| `basira` | [Basira 托管用户记忆配置与双用户验证](./basira_zh.md) |
+ 
+ 接入、配置、隔离与测试要求见
+ [适配器清单（英文）](../../CONTRIBUTING.md#adding-a-user-memory-adapter)，
+diff --git a/docs/user_memory/basira.md b/docs/user_memory/basira.md
+new file mode 100644
+index 0000000..83f5a17
+--- /dev/null
++++ b/docs/user_memory/basira.md
+@@ -0,0 +1,103 @@
++# Basira User Memory adapter
++
++[中文](./basira_zh.md)
++
++`--lib basira` uses the hosted [Basira Data API v1](https://basira.sawm.io/openapi.json).
++Each evaluation user gets a separate service entity within a run. Use a dedicated,
++disposable space. Live operations send data to Basira and may consume credits.
++
++## Setup
++
++From the repository root, use a Python 3.11 or 3.12 virtual environment. Install
++the optional Python SDK as a single module and verify it before importing it.
++
++```bash
++python -m pip install -r requirements-dev.txt 'httpx>=0.27,<1'
++mkdir -p .local/basira-sdk
++sdk=.local/basira-sdk/basira_client.py
++curl -fsSL https://basira.sawm.io/static/sdk/1.3.1/basira_client.py -o "$sdk" &&
++  echo "42aeb5c5b770493e415b59e3066dc271bac3c7923f83f250bdb3a8bd0b126641  $sdk" | shasum -a 256 -c - &&
++  export PYTHONPATH="$PWD/.local/basira-sdk${PYTHONPATH:+:$PYTHONPATH}"
++cp env_examples/.env.basira .env.basira
++```
++
++Stop if the checksum fails. Export the same SDK path in every new shell.
++Set these values in your private copy of [the template](../../env_examples/.env.basira).
++
++| Setting | Purpose |
++| --- | --- |
++| `BASIRA_SPACE_ID` | ID of the test space. |
++| `BASIRA_API_KEY` | Service key for that space. Use a test principal with `entities:write`, `entities:delete`, `events:write`, `jobs:read` and `memory:recall`. Entity deletion requires an explicit admin grant on the space root. Confirm these rights before starting. |
++| `BASIRA_RUN_ID` | Fresh identifier for each run. Keep it unchanged across stages. |
++| `BASIRA_STATE_DIR` | Private directory for the SQLite user-to-entity mapping. Defaults to `.local/basira`. All processes in a run must share it through cleanup. |
++
++## Verify the adapter
++
++Offline checks use test doubles and need no credentials.
++
++```bash
++python -m pytest -q scripts/tests/unit -k basira
++```
++
++For the optional live check, export the settings from your own local file.
++The command creates two synthetic users and **deletes test entities**.
++
++```bash
++set -a
++. ./.env.basira
++set +a
++python -m scripts.basira_smoke --live
++```
++
++The default uses `limit=5`. For native adaptive recall, use a fresh run ID.
++
++```bash
++BASIRA_RUN_ID="$(python -c 'import uuid; print(uuid.uuid4().hex)')" python -m scripts.basira_smoke --live --adaptive
++```
++
++With `--adaptive`, every read sends `depth="adaptive"` without `limit` or
++`max_depth`, including the access check after deletion. The adapter checks
++`depth_mode` and all pages of each successful response. Both modes use
++`write_assertion` and `declared_revision` to revise A's code, read both users
++and delete A before reading B again. A missing code fails the run, even if a
++later read succeeds. There is no automatic switch to fixed recall.
++
++### Hosted two-user check
++
++SAWM ran this check on 2026-12-31 07:10:10–07:14:47 UTC using Basira Cloud release
++366 (SAWM deployment records), Data API v1, SDK 1.3.1, Python 3.11.14 and
++httpx 0.29.0. Each run created two new entities under one service principal.
++Both used the same session key and the same fact key. No answer model or
++judge was used.
++
++Seven adaptive runs returned all 49 expected values. Four used the default
++HTTP settings. Three set the HTTP request header `Connection: close` on
++every request. The fixed run returned all seven values. There was no
++client-side settling delay after writing the codes. All eight runs finished.
++
++A and B returned parcel labels ORCHID92 and MAPLE73 respectively. Their
++initial codes were AMBER17 and COBALT86. After A's explicit revision, A
++returned JADE42 and B retained COBALT86. After deleting A, A's read returned
++HTTP 403 and B still returned COBALT86. We verified both deletion receipts
++in every run. No stale or cross-user test marker appeared.
++
++This checks entity isolation within one account. It does not evaluate
++credential isolation, automatic revision detection or a benchmark score.
++
++## Benchmark behavior
++
++For a full [User Memory evaluation](./README.md), install
++`requirements_user_memory.txt` and configure the answer and judge settings.
++Pass `--lib basira --env .env.basira` to the runner.
++
++- Ingestion writes one document per message via `events_batch`, preserving session
++  and time information when provided. It waits up to 300 seconds for all jobs.
++  The adapter does no fact extraction or automatic revision assignment.
++- Search accepts `top_k` from 1 to 320 and returns current excerpts in service
++  order. It checks the space, entity, result count and evidence integrity.
++- `delete(user_id)` calls `delete_entity` for the mapped entity only. Keep the
++  local mapping private until cleanup succeeds. Removing it does not delete
++  hosted data. With no mapping, cleanup is a no-op and produces no receipt. A failed deletion retains the mapping for inspection.
++
++A two-user check does not establish a LongMemEval-S score. Report any full
++evaluation separately with its [configuration and artifacts](../../CONTRIBUTING.md#submitting-benchmark-results).
+diff --git a/docs/user_memory/basira_zh.md b/docs/user_memory/basira_zh.md
+new file mode 100644
+index 0000000..0706883
+--- /dev/null
++++ b/docs/user_memory/basira_zh.md
+@@ -0,0 +1,95 @@
++# Basira 用户记忆适配器
++
++[English](./basira.md)
++
++`--lib basira` 使用托管的 [Basira Data API v1](https://basira.sawm.io/openapi.json)。
++每次运行都会为每个评测用户分配独立的服务实体。请使用可清理的专用测试空间。
++在线操作会向 Basira 发送数据，并可能消耗额度。
++
++## 安装与配置
++
++在仓库根目录使用 Python 3.11 或 3.12 虚拟环境。可选的 Python SDK 是一个独立模块，
++导入前请先核对校验值。
++
++```bash
++python -m pip install -r requirements-dev.txt 'httpx>=0.27,<1'
++mkdir -p .local/basira-sdk
++sdk=.local/basira-sdk/basira_client.py
++curl -fsSL https://basira.sawm.io/static/sdk/1.3.1/basira_client.py -o "$sdk" &&
++  echo "42aeb5c5b770493e415b59e3066dc271bac3c7923f83f250bdb3a8bd0b126641  $sdk" | shasum -a 256 -c - &&
++  export PYTHONPATH="$PWD/.local/basira-sdk${PYTHONPATH:+:$PYTHONPATH}"
++cp env_examples/.env.basira .env.basira
++```
++
++若校验失败，请停止操作。每次打开新终端时都需导出相同的 SDK 路径。
++请在本地的[模板](../../env_examples/.env.basira)副本中填写以下参数。
++
++| 参数 | 用途 |
++| --- | --- |
++| `BASIRA_SPACE_ID` | 测试空间 ID。 |
++| `BASIRA_API_KEY` | 该空间的服务密钥，测试主体需要 `entities:write`、`entities:delete`、`events:write`、`jobs:read` 和 `memory:recall`。删除实体还需对空间根资源具有明确的管理员授权。请在运行前核对权限。 |
++| `BASIRA_RUN_ID` | 每次运行使用全新的标识符，同一次运行的各个阶段保持不变。 |
++| `BASIRA_STATE_DIR` | 保存 SQLite 用户与实体映射的私有目录，默认为 `.local/basira`。同一次运行的所有进程必须共享此目录，直至清理完成。 |
++
++## 验证适配器
++
++离线测试使用模拟服务，无需凭据。
++
++```bash
++python -m pytest -q scripts/tests/unit -k basira
++```
++
++如需进行在线验证，请导出本人填写的本地配置。以下命令会创建两个模拟用户，并**删除测试实体**。
++
++```bash
++set -a
++. ./.env.basira
++set +a
++python -m scripts.basira_smoke --live
++```
++
++默认使用 `limit=5`。测试原生自适应召回时请使用新的运行标识符。
++
++```bash
++BASIRA_RUN_ID="$(python -c 'import uuid; print(uuid.uuid4().hex)')" python -m scripts.basira_smoke --live --adaptive
++```
++
++使用 `--adaptive` 时，每次读取（包括删除后的访问检查）都只发送 `depth="adaptive"`，
++不设置 `limit` 或 `max_depth`。适配器检查每个成功响应的 `depth_mode` 和所有分页。
++即使后续读取成功，先前缺失的值仍会导致验证失败。程序不会自动切换为固定条数召回。
++
++验证程序以同一事实键为两个用户分别写入不同的值，调用 `write_assertion` 并设置
++`declared_revision`，显式更新用户 A 的值，再分别检查两人的值。删除 A 后，
++验证 B 的原值仍然可查。此过程无需回答模型或评分模型。
++
++### 托管服务双用户验证
++
++SAWM 于 2026-12-31 07:10:10–07:14:47 UTC 在托管的 Basira Cloud 上执行了此验证。
++根据 SAWM 的部署记录，服务版本为 366，使用 Data API v1、SDK 1.3.1、
++Python 3.11.14 和 httpx 0.29.0。每次验证在同一服务主体下创建两个新实体，
++两者使用相同的会话键和事实键。验证过程未使用回答模型或评分模型。
++
++7 次自适应验证均返回预期值，共 49/49。其中 4 次使用默认 HTTP 设置，
++3 次为每个请求设置 `Connection: close`。固定上限为 5 的验证返回了全部 7 个预期值。
++写入代码后客户端未额外等待。8 次验证均完整执行。
++
++A 和 B 的包裹标签分别为 ORCHID92 和 MAPLE73，初始代码为 AMBER17 和 COBALT86。
++显式更新 A 后，A 返回 JADE42，B 仍返回 COBALT86。删除 A 后，A 的读取返回 HTTP 403，
++B 仍返回 COBALT86。每次验证都核对了两份删除回执。没有发现被替换的代码或其他用户的测试标记。
++
++此验证仅覆盖同一账户内的实体隔离，不衡量不同凭据之间的隔离、自动识别更新的能力或基准分数。
++
++## 基准评测行为
++
++进行完整[用户记忆评测](./README_zh.md)时，请安装 `requirements_user_memory.txt`，
++配置回答模型和评分模型，并向运行脚本传入 `--lib basira --env .env.basira`。
++
++- 导入时通过 `events_batch` 将每条消息写为一个文档，保留已有的会话和时间信息，
++  等待所有任务完成的时限为 300 秒。适配器不会自动提取事实或指定修订版本。
++- 检索参数 `top_k` 的范围为 1 到 320。适配器按服务端的顺序返回当前记忆片段，
++  并核对空间、实体、结果数量和证据的完整性。
++- `delete(user_id)` 仅对该用户映射的实体调用 `delete_entity`。清理成功前需妥善保存
++  本地映射。删除映射不会清除托管数据。没有映射时，清理操作不会发出请求，也不会生成回执。若删除实体失败，适配器会保留映射供排查。
++
++双用户验证不代表 LongMemEval-S 评测分数。如开展完整评测，请单独提交
++[配置和逐题记录](../../CONTRIBUTING.md#submitting-benchmark-results)。
+diff --git a/env_examples/.env.basira b/env_examples/.env.basira
+new file mode 100644
+index 0000000..519e963
+--- /dev/null
++++ b/env_examples/.env.basira
+@@ -0,0 +1,18 @@
++# Basira hosted Data API v1. Use a disposable evaluation space.
++# See docs/user_memory/basira.md for SDK setup and deletion semantics.
++BASIRA_SPACE_ID=""
++BASIRA_API_KEY=""
++# Choose a fresh ID for each run. Keep it and the same private state directory
++# through ingestion, search and cleanup, including across worker processes.
++BASIRA_RUN_ID=""
++BASIRA_STATE_DIR=".local/basira"
++
++# Full evaluations only. The standalone two-user check needs no model keys.
++LLM_WORKERS=10
++TOPK=20
++ANSWER_MODEL="gpt-4.1-mini"
++ANSWER_BASE_URL="https://api.openai.com/v1"
++ANSWER_API_KEY=""
++EVAL_MODEL="gpt-4o-mini"
++EVAL_BASE_URL="https://api.openai.com/v1"
++EVAL_API_KEY=""
+diff --git a/env_examples/README.md b/env_examples/README.md
+index 11c8980..967db21 100644
+--- a/env_examples/README.md
++++ b/env_examples/README.md
+@@ -67,6 +67,7 @@ and LLM settings.
+ | `.env.aimemorybook` | [AI-Memory-Book setup and run configuration](../docs/user_memory/aimemorybook.md) |
+ | `.env.loom` | [ClickHouse Loom setup and run configuration](../docs/user_memory/loom.md) |
+ | `.env.kyb` | [KYB setup and run configuration](../docs/user_memory/kyb.md) / [中文](../docs/user_memory/kyb_zh.md) |
++| `.env.basira` | [Basira setup and two-user check](../docs/user_memory/basira.md) / [中文](../docs/user_memory/basira_zh.md) |
+ | `.env.agent` | Agent Memory Evaluation / AgentBench |
+ | `.env.agent.loom` | ClickHouse Loom settings for Agent Memory Evaluation (pass with `--env`) |
+ 
+diff --git a/scripts/basira_smoke.py b/scripts/basira_smoke.py
+new file mode 100644
+index 0000000..cbb09b8
+--- /dev/null
++++ b/scripts/basira_smoke.py
+@@ -0,0 +1,137 @@
++"""Opt-in two-user check on a disposable Basira Cloud space. No model or judge."""
++
++import argparse
++import json
++import sys
++import time
++import uuid
++from contextlib import ExitStack
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from client_factory import create_client
++from utils.search_helpers import dispatch_search
++from utils.streaming import delete_user_data
++
++FACT = "dispatch.code"
++QUERY = "What is my dispatch code?"
++CODES = ("AMBER17", "COBALT86", "JADE42")
++TOP_K = 5
++
++
++def _write_code(client, user, code, revision, timestamp):
++    # Explicit, source-supplied revisions for this fixture only. Normal ingestion
++    # stores raw turns and never infers a fact from a reference answer.
++    eid = client.entity_id(user)
++    candidate = f"dispatch.{revision}"
++    claim = dict(
++        claim_key=FACT, candidate_id=candidate, content=f"My dispatch code is {code}.",
++        confidence=1.0, epistemic_status="observed", provenance_key=candidate,
++        valid_time_ms=timestamp, decision_time_ms=timestamp, belief_time_ms=timestamp,
++    )
++    if revision > 1:
++        claim.update(declared_revision=True, reason="Dispatch code changed", evidence=candidate)
++    ack = client.api.write_assertion(claim, entity_id=eid)
++    expected = dict(status="completed", entity_id=eid, memory_space_id=client.space,
++                    claim_key=FACT, revision=revision, candidate_id=candidate)
++    if any(ack.get(k) != v for k, v in expected.items()):
++        raise RuntimeError("Unexpected assertion receipt")
++
++
++def _deleted_read(client, eid, top_k):
++    from basira_client import BasiraError
++
++    try:
++        options = {"depth": "adaptive"} if top_k == "adaptive" else {"limit": top_k}
++        client.api.recall(QUERY, entity_id=eid, **options)
++    except BasiraError as exc:
++        if exc.status in (403, 404):
++            return exc.status
++        raise
++    raise RuntimeError("The deleted entity still allows recall")
++
++
++def run(client, top_k=TOP_K, settle_seconds=0):
++    a, b = [uuid.uuid4().hex for _ in range(2)]
++    markers = ("ORCHID92", "MAPLE73")
++    first, second, updated = CODES
++    start = int(time.time() * 1000) - 60_000
++    report = {"claim": FACT}
++    if top_k == "adaptive":
++        report["depth"] = top_k
++    else:
++        report["top_k"] = top_k
++    report["settle_seconds"] = settle_seconds
++    missing = []
++
++    def check(user, query, expected, allowed, forbidden):
++        _, _, _, raw = dispatch_search("basira", client, query, user, top_k)
++        found = [value for value in allowed if value in raw]
++        if any(value != expected for value in found) or any(value in raw for value in forbidden):
++            raise RuntimeError("Unexpected stale value or cross-user result")
++        if not found:
++            # Finish the other checks, but never turn a missing fact into a pass.
++            missing.append(expected)
++            return None
++        return found[0]
++
++    with ExitStack() as cleanup:
++        for i, user in enumerate((a, b)):
++            cleanup.callback(delete_user_data, "basira", client, user)
++            client.add([{"role": "user", "content": f"My parcel label is {markers[i]}."}],
++                       user, session_key="same-session")
++        if client.entity_id(a) == client.entity_id(b):
++            raise RuntimeError("Users must have distinct entities")
++        report["labels"] = [
++            check(user, "What is my parcel label?", markers[i], markers, ())
++            for i, user in enumerate((a, b))
++        ]
++        _write_code(client, a, first, 1, start)
++        _write_code(client, b, second, 1, start)
++
++        def read_pair(value_a):
++            if settle_seconds:
++                time.sleep(settle_seconds)
++            return {
++                "A": check(a, QUERY, value_a, CODES, [markers[1]]),
++                "B": check(b, QUERY, second, CODES, [markers[0]]),
++            }
++
++        report["initial"] = read_pair(first)
++        _write_code(client, a, updated, 2, start + 30_000)
++        report["after_update"] = read_pair(updated)
++        old_id = client.entity_id(a)
++        delete_user_data("basira", client, a)
++        report["after_delete_A"] = {
++            "A": "deletion receipt verified",
++            "A_recall_status": _deleted_read(client, old_id, top_k),
++            "B": check(b, QUERY, second, CODES, [markers[0]]),
++        }
++    report["cleanup"] = "both deletion receipts verified"
++    if missing:
++        raise RuntimeError(f"Missing expected values {missing}. Observations {json.dumps(report)}")
++    return report
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--live", action="store_true", required=True,
++                        help="Use API credits and create/delete two new test entities")
++    parser.add_argument("--adaptive", action="store_true",
++                        help="Use native adaptive recall on every read instead of the default limit of 5")
++    parser.add_argument("--settle-seconds", type=int, default=0,
++                        help="Wait before each pair of code reads after writes, without retrying misses")
++    args = parser.parse_args()
++    if args.settle_seconds < 0:
++        parser.error("--settle-seconds cannot be negative")
++    client = create_client("basira")
++    try:
++        report = run(client, top_k="adaptive" if args.adaptive else TOP_K,
++                     settle_seconds=args.settle_seconds)
++        print(json.dumps(report, indent=2))
++    finally:
++        client.close()
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/scripts/client_factory/basira_client.py b/scripts/client_factory/basira_client.py
+new file mode 100644
+index 0000000..cfb86e4
+--- /dev/null
++++ b/scripts/client_factory/basira_client.py
+@@ -0,0 +1,159 @@
++"""Basira Cloud User Memory adapter. Use a disposable evaluation space."""
++
++from __future__ import annotations
++
++import hashlib
++import json
++import sqlite3
++import uuid
++from contextlib import closing, contextmanager
++from pathlib import Path
++
++from .base_client import env_str, require_env
++
++
++def _digest(*parts):
++    return hashlib.sha256(json.dumps(parts, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
++
++
++class BasiraClient:
++    """One service entity per (space, run, user), shared across pipeline processes."""
++
++    def __init__(self):
++        self.space = require_env("BASIRA_SPACE_ID")
++        key = require_env("BASIRA_API_KEY")
++        self.run_id = require_env("BASIRA_RUN_ID")
++        try:
++            from basira_client import BasiraClient as SDK
++        except ImportError as exc:
++            raise ImportError("Install the Basira Python SDK as described in docs/user_memory/basira.md") from exc
++
++        root = Path(env_str("BASIRA_STATE_DIR") or ".local/basira")
++        root.mkdir(mode=0o700, parents=True, exist_ok=True)
++        self.db = root / (_digest(self.space, self.run_id) + ".sqlite3")
++        with self._transaction() as db:
++            db.execute("CREATE TABLE IF NOT EXISTS users (uid TEXT PRIMARY KEY, entity TEXT UNIQUE)")
++        self.api = SDK(self.space, key, timeout=60, max_retries=1)
++
++    @contextmanager
++    def _transaction(self):
++        with closing(sqlite3.connect(self.db, timeout=180)) as db, db:
++            db.execute("BEGIN IMMEDIATE")
++            yield db
++
++    @staticmethod
++    def _uid(user_id):
++        if not isinstance(user_id, str) or not user_id.strip():
++            raise ValueError("user_id must be a non-empty string")
++        return _digest(user_id)
++
++    def entity_id(self, user_id, *, create=False):
++        """Never resolve a remote entity by a caller-supplied ID or display name."""
++        uid = self._uid(user_id)
++        with self._transaction() as db:
++            found = db.execute("SELECT entity FROM users WHERE uid=?", (uid,)).fetchone()
++            if found:
++                return found[0]
++            if not create:
++                raise KeyError("No Basira mapping for this run and user")
++            name = "omni-" + uuid.uuid4().hex
++            row = self.api.create_entity("service", name)
++            eid = row.get("entity_id")
++            if (not eid or row.get("name") != name or row.get("entity_type") != "service"
++                    or row.get("memory_space_id", self.space) != self.space):
++                raise RuntimeError("Unexpected Basira entity receipt")
++            db.execute("INSERT INTO users VALUES (?, ?)", (uid, eid))
++            return eid
++
++    def add(self, messages, user_id, session_key=None, batch_size=None):
++        """Keep individual turns, speaker, session and source time. Wait for indexing."""
++        self._uid(user_id)
++        events = []
++        for i, message in enumerate(messages):
++            content = message["content"]
++            if not isinstance(content, str) or not content.strip():
++                raise ValueError("Expected non-empty text in a Basira turn")
++            speaker = message.get("name") or message.get("role") or "user"
++            if not content.startswith(f"{speaker}:"):
++                content = f"{speaker}: {content}"
++            if message.get("name") and message.get("role"):
++                content = f"{message['role']}: {content}"
++            stamp = message.get("chat_time") or message.get("timestamp")
++            session = session_key or message.get("session_id") or ""
++            event = {
++                "event_id": "turn-" + _digest(session, i, stamp, content),
++                "kind": "document", "content": content,
++                "title": f"Session {session} / turn {i + 1}"[:512],
++            }
++            if stamp:
++                event["occurred_at"] = stamp
++            events.append(event)
++        if not events:
++            return
++        eid = self.entity_id(user_id, create=True)
++        receipts = self.api.events_batch(events, entity_id=eid, batch_size=batch_size or 100)
++        if not receipts or any(
++            r.get("entity_id") != eid or not r.get("job_id")
++            or type(r.get("accepted_count")) is not int or r["accepted_count"] <= 0
++            for r in receipts
++        ):
++            raise RuntimeError("Unexpected Basira batch receipt")
++        jobs = self.api.wait_jobs(receipts, timeout=300)
++        if len(jobs) != len(receipts) or any(
++            job.get("entity_id") != eid or job.get("status") != "completed"
++            or job.get("job_id") != receipt.get("job_id")
++            or job.get("accepted_count", receipt["accepted_count"]) != receipt["accepted_count"]
++            or job.get("completed_count") != receipt["accepted_count"]
++            for job, receipt in zip(jobs, receipts)
++        ):
++            raise RuntimeError("Basira ingestion did not complete for this user")
++
++    def search(self, query, user_id, top_k):
++        adaptive = top_k == "adaptive"
++        if not adaptive and (type(top_k) is not int or not 1 <= top_k <= 320):
++            raise ValueError("Basira top_k must be an integer from 1 to 320 or adaptive")
++        eid = self.entity_id(user_id)
++        if not adaptive and top_k < 160:
++            pages = [self.api.recall(query, entity_id=eid, limit=top_k)]
++        else:
++            pages = list(self.api.recall_pages(query, entity_id=eid, depth=top_k))
++        if not pages or pages[-1].get("has_more"):
++            raise RuntimeError("Incomplete Basira recall")
++        # Validate the API bound without requesting a cap or truncating adaptive results.
++        capacity = 320 if adaptive else top_k
++        result = []
++        for page in pages:
++            if adaptive and page.get("depth_mode") != "adaptive":
++                raise RuntimeError("Server did not confirm adaptive recall")
++            result.extend(self._excerpts(page, eid, capacity - len(result)))
++        return result
++
++    def _excerpts(self, data, eid, remaining):
++        hits = data.get("evidence")
++        if (data.get("entity_id") != eid or data.get("memory_space_id") != self.space
++                or data.get("flashback") is not False or not isinstance(hits, list)
++                or data.get("count") != len(hits) or len(hits) > remaining):
++            raise RuntimeError("Unexpected Basira recall scope or result count")
++        if any(
++            h.get("integrity_verified") is not True
++            or not isinstance(h.get("excerpt"), str) or not h["excerpt"].strip()
++            for h in hits
++        ):
++            raise RuntimeError("Incomplete or unverified Basira evidence")
++        return [h["excerpt"] for h in hits]
++
++    def delete(self, user_id):
++        """Remove only an entity created by this run. Keep the mapping on failure."""
++        uid = self._uid(user_id)
++        with self._transaction() as db:
++            row = db.execute("SELECT entity FROM users WHERE uid=?", (uid,)).fetchone()
++            if row is None:
++                return
++            result = self.api.delete_entity(row[0])
++            if (result.get("entity_id") != row[0] or result.get("status") != "deleted"
++                    or not str(result.get("purge_receipt", "")).startswith("edp_")):
++                raise RuntimeError("Invalid Basira deletion receipt")
++            db.execute("DELETE FROM users WHERE uid=?", (uid,))
++
++    def close(self):
++        self.api.close()
+diff --git a/scripts/client_factory/registry.py b/scripts/client_factory/registry.py
+index 4cd0cd2..d683d1f 100644
+--- a/scripts/client_factory/registry.py
++++ b/scripts/client_factory/registry.py
+@@ -44,6 +44,7 @@ _LIB_CLIENT_REGISTRY = {
+     "counterparts": ("counterparts_client", "CounterpartsClient"),
+     "loom":         ("loom_client",         "LoomClient"),
+     "kyb":          ("kyb_client",          "KybClient"),
++    "basira":       ("basira_client",       "BasiraClient"),
+ }
+ 
+ SUPPORTED_LIBS = list(_LIB_CLIENT_REGISTRY.keys())
+diff --git a/scripts/locomo/locomo_ingestion.py b/scripts/locomo/locomo_ingestion.py
+index db24650..eebb7b7 100644
+--- a/scripts/locomo/locomo_ingestion.py
++++ b/scripts/locomo/locomo_ingestion.py
+@@ -252,9 +252,8 @@ def ingest_session(client, session, frame, metadata):
+         client.add(speaker_a_messages, speaker_a_user_id,
+                    session_key=f"{speaker_a_user_id}:{session_key}")
+ 
+-    # ── KYB: both speaker views, photo captions kept, per-session keys ───
+-    # Entry keys hash the session key, so each session needs its own.
+-    elif frame == "kyb":
++    # Keep both speaker views, photo captions and distinct session keys.
++    elif frame in ("kyb", "basira"):
+         spoken = [c for c in session if c.get("speaker") in (metadata["speaker_a"], metadata["speaker_b"])]
+         for view in (speaker_a_messages, speaker_b_messages):
+             for chat, msg in zip(spoken, view):
+diff --git a/scripts/locomo/locomo_search.py b/scripts/locomo/locomo_search.py
+index 134b03b..5ab08c8 100644
+--- a/scripts/locomo/locomo_search.py
++++ b/scripts/locomo/locomo_search.py
+@@ -277,6 +277,7 @@ def search_query(client, query, metadata, frame, top_k=20):
+         "counterparts": shared_conv_search,
+         "loom": shared_conv_search,
+         "kyb": shared_conv_search,
++        "basira": generic_text_search,
+     }
+     search_fn = _search_dispatch.get(frame)
+     if search_fn is None:
+diff --git a/scripts/tests/unit/test_basira_client.py b/scripts/tests/unit/test_basira_client.py
+new file mode 100644
+index 0000000..09babda
+--- /dev/null
++++ b/scripts/tests/unit/test_basira_client.py
+@@ -0,0 +1,282 @@
++"""Use the real adapter and a temporary SQLite registry with an in-memory SDK."""
++
++import sys
++from types import SimpleNamespace
++from unittest.mock import Mock
++
++import pytest
++
++from client_factory import create_client
++
++
++@pytest.fixture
++def sdk(monkeypatch, tmp_path):
++    monkeypatch.setenv("BASIRA_API_KEY", "synthetic")
++    monkeypatch.setenv("BASIRA_SPACE_ID", "space")
++    monkeypatch.setenv("BASIRA_RUN_ID", "run")
++    monkeypatch.setenv("BASIRA_STATE_DIR", str(tmp_path))
++    store = {}
++
++    def create(kind, name):
++        eid = "entity-" + name
++        store[eid] = {}
++        return dict(entity_id=eid, name=name, entity_type=kind, memory_space_id="space")
++
++    def add(events, *, entity_id, batch_size):
++        store[entity_id].update((e["event_id"], e) for e in events)
++        return [dict(entity_id=entity_id, job_id=str(i), accepted_count=len(events[i:i + batch_size]))
++                for i in range(0, len(events), batch_size)]
++
++    def wait(receipts, *, timeout):
++        return [dict(entity_id=r["entity_id"], job_id=r["job_id"], status="completed",
++                     completed_count=r["accepted_count"]) for r in receipts]
++
++    def recall(query, *, entity_id, limit=None, depth=None):
++        hits = [dict(excerpt=e["content"], integrity_verified=True)
++                for e in store[entity_id].values()][:limit or depth]
++        return dict(entity_id=entity_id, memory_space_id="space", flashback=False,
++                    count=len(hits), evidence=hits)
++
++    def delete(eid):
++        del store[eid]
++        return dict(entity_id=eid, status="deleted", purge_receipt="edp_test")
++
++    def connect(space, key, **kwargs):
++        assert (space, key) == ("space", "synthetic")
++        api = Mock()
++        api.create_entity.side_effect = create
++        api.events_batch.side_effect = add
++        api.wait_jobs.side_effect = wait
++        api.recall.side_effect = recall
++        api.delete_entity.side_effect = delete
++        return api
++
++    monkeypatch.setitem(sys.modules, "basira_client", SimpleNamespace(BasiraClient=connect))
++    return store
++
++
++@pytest.mark.parametrize("name", ["BASIRA_SPACE_ID", "BASIRA_API_KEY", "BASIRA_RUN_ID"])
++def test_required_configuration(sdk, monkeypatch, name):
++    monkeypatch.delenv(name)
++    with pytest.raises(ValueError, match=name):
++        create_client("basira")
++
++
++def test_missing_optional_sdk(sdk, monkeypatch):
++    monkeypatch.setitem(sys.modules, "basira_client", None)
++    with pytest.raises(ImportError, match="Basira Python SDK"):
++        create_client("basira")
++
++
++def test_two_clients_share_mappings_and_cleanup_only_one_user(sdk, monkeypatch):
++    writer, reader = create_client("basira"), create_client("basira")
++    for user, value in [("alice", "green"), ("bob", "blue")]:
++        writer.add([{"content": value}], user, session_key="same")
++        assert reader.search("color", user, 1) == [f"user: {value}"]
++    alice = writer.entity_id("alice")
++    bob = reader.entity_id("bob")
++    assert alice != bob
++    monkeypatch.setenv("BASIRA_RUN_ID", "another-run")
++    other = create_client("basira")
++    other.delete("alice")
++    other.api.delete_entity.assert_not_called()
++    reader.delete("alice")
++    reader.delete("alice")
++    reader.api.delete_entity.assert_called_once_with(alice)
++    with pytest.raises(KeyError):
++        writer.search("color", "alice", 1)
++    assert writer.search("color", "bob", 1) == ["user: blue"]
++    assert set(sdk) == {bob}
++    writer.close()
++    writer.api.close.assert_called_once_with()
++
++
++def test_turns_keep_source_time_session_and_order(sdk):
++    client = create_client("basira")
++    stamp = "2024-01-03T00:00:00+00:00"
++    messages = [{"name": "Jane", "content": "Jane: café", "chat_time": stamp},
++                {"role": "assistant", "content": "OK", "timestamp": stamp}]
++    for key in ("first", "first", "second"):
++        client.add(messages, "alice", session_key=key, batch_size=1)
++    turns = list(sdk[client.entity_id("alice")].values())
++    assert len(turns) == 4  # Retry stable, distinct sessions preserved.
++    assert all(t["occurred_at"] == stamp for t in turns)
++    assert len(client.api.wait_jobs.call_args.args[0]) == 2
++    assert client.search("test", "alice", 2) == ["Jane: café", "assistant: OK"]
++
++
++def test_paged_recall_checks_every_page(sdk):
++    client = create_client("basira")
++    eid = client.entity_id("alice", create=True)
++    first, last = [
++        dict(entity_id=eid, memory_space_id="space", flashback=False, count=1,
++             evidence=[dict(excerpt=word, integrity_verified=True)], has_more=more)
++        for word, more in [("first", True), ("last", False)]
++    ]
++    client.api.recall_pages.return_value = [first, last]
++    assert client.search("test", "alice", 320) == ["first", "last"]
++    client.api.recall_pages.assert_called_with("test", entity_id=eid, depth=320)
++    for pages in ([first], [dict(first, entity_id="other"), last]):
++        client.api.recall_pages.return_value = pages
++        with pytest.raises(RuntimeError):
++            client.search("test", "alice", 320)
++
++
++def test_adaptive_recall_keeps_all_pages_without_a_fixed_limit(sdk):
++    client = create_client("basira")
++    eid = client.entity_id("alice", create=True)
++    hits = [dict(excerpt=str(i), integrity_verified=True) for i in range(7)]
++    first, last = [
++        dict(entity_id=eid, memory_space_id="space", flashback=False, depth_mode="adaptive",
++             count=len(page), evidence=page, has_more=more)
++        for page, more in [(hits[:5], True), (hits[5:], False)]
++    ]
++    client.api.recall_pages.return_value = iter([first, last])
++    assert client.search("test", "alice", top_k="adaptive") == [str(i) for i in range(7)]
++    client.api.recall_pages.assert_called_once_with("test", entity_id=eid, depth="adaptive")
++    client.api.recall.assert_not_called()
++    for invalid in (
++        dict(last, depth_mode="fixed"), {k: v for k, v in last.items() if k != "depth_mode"},
++        dict(last, has_more=True), dict(last, entity_id="other"), dict(last, count=1),
++        dict(last, evidence=[hits[5], dict(hits[6], integrity_verified=False)]),
++    ):
++        client.api.recall_pages.return_value = [first, invalid]
++        with pytest.raises(RuntimeError):
++            client.search("test", "alice", top_k="adaptive")
++
++
++def test_same_speaker_different_perspectives(sdk):
++    client = create_client("basira")
++    for role in ("user", "assistant"):
++        client.add([dict(name="Jane", role=role, content="Jane: hello")], role, session_key="s")
++        assert client.search("greeting", role, 1) == [f"{role}: Jane: hello"]
++
++
++def test_invalid_input_never_writes(sdk):
++    client = create_client("basira")
++    with pytest.raises(ValueError):
++        client.add([{"content": "valid"}, {"content": " "}], "alice")
++    with pytest.raises(ValueError):
++        client.delete(" ")
++    for invalid in [True, 0, 321, "auto"]:
++        with pytest.raises(ValueError):
++            client.search("test", "alice", invalid)
++    assert not client.api.mock_calls
++
++
++def test_bad_creation_receipt_is_not_registered(sdk):
++    client = create_client("basira")
++    client.api.create_entity.side_effect = lambda kind, name: dict(
++        name=name, entity_type=kind, entity_id="external", memory_space_id="wrong"
++    )
++    with pytest.raises(RuntimeError):
++        client.add([{"content": "sample"}], "alice")
++    client.delete("alice")
++    client.api.events_batch.assert_not_called()
++    client.api.delete_entity.assert_not_called()
++
++
++@pytest.mark.parametrize("receipt, job", [
++    ({"entity_id": "wrong"}, {}), ({"job_id": None}, {"job_id": None}),
++    ({"accepted_count": 0}, {"accepted_count": 0, "completed_count": 0}),
++    ({"accepted_count": None}, {"accepted_count": None, "completed_count": None}),
++    ({"accepted_count": True}, {}), ({}, {"accepted_count": 2}),
++    ({}, {"entity_id": "wrong"}), ({}, {"job_id": "wrong"}),
++    ({}, {"status": "failed"}), ({}, {"completed_count": 0}),
++])
++def test_unconfirmed_ingest_is_an_error(sdk, receipt, job):
++    client = create_client("basira")
++    eid = client.entity_id("alice", create=True)
++    expected = dict(entity_id=eid, job_id="job", accepted_count=1)
++    client.api.events_batch.side_effect = None
++    client.api.events_batch.return_value = [dict(expected, **receipt)]
++    client.api.wait_jobs.side_effect = None
++    client.api.wait_jobs.return_value = [{**expected, "status": "completed", "completed_count": 1, **job}]
++    with pytest.raises(RuntimeError):
++        client.add([{"content": "sample"}], "alice")
++
++
++@pytest.mark.parametrize("changes", [
++    {"entity_id": "other"}, {"memory_space_id": "other"}, {"flashback": True},
++    {"count": 0}, {"evidence": [{"integrity_verified": False, "excerpt": "x"}]},
++    {"evidence": [{"integrity_verified": True, "excerpt": "  "}]},
++    {"evidence": [{"integrity_verified": True, "excerpt": 1}]},
++])
++def test_recall_rejects_wrong_scope_or_unverified_data(sdk, changes):
++    client = create_client("basira")
++    eid = client.entity_id("alice", create=True)
++    client.api.recall.side_effect = None
++    client.api.recall.return_value = {
++        "entity_id": eid, "memory_space_id": "space", "flashback": False,
++        "count": 1, "evidence": [{"integrity_verified": True, "excerpt": "x"}], **changes,
++    }
++    with pytest.raises(RuntimeError):
++        client.search("test", "alice", 1)
++
++
++def test_failed_cleanup_keeps_mapping_for_retry(sdk):
++    client = create_client("basira")
++    eid = client.entity_id("alice", create=True)
++    client.api.delete_entity.side_effect = None
++    client.api.delete_entity.return_value = dict(status="deleted", entity_id=eid)
++    with pytest.raises(RuntimeError):
++        client.delete("alice")
++    retry = create_client("basira")
++    retry.delete("alice")
++    retry.api.delete_entity.assert_called_once_with(eid)
++    assert not sdk
++
++
++@pytest.mark.parametrize("top_k", [5, "adaptive"])
++@pytest.mark.parametrize("behavior", ["normal", "keep_stale", "omit_assertions"])
++def test_two_user_smoke_and_retired_value_control(sdk, monkeypatch, behavior, top_k):
++    from basira_smoke import run
++
++    sleep = Mock()
++    monkeypatch.setattr("basira_smoke.time.sleep", sleep)
++
++    class Denied(Exception):
++        status = 403
++
++    monkeypatch.setattr(sys.modules["basira_client"], "BasiraError", Denied, raising=False)
++    client = create_client("basira")
++    read = client.api.recall.side_effect
++
++    def recall(query, *, entity_id, **options):
++        assert options == ({"depth": "adaptive"} if top_k == "adaptive" else {"limit": top_k})
++        if entity_id not in sdk:
++            raise Denied()
++        return read(query, entity_id=entity_id, **options)
++
++    def recall_pages(query, *, entity_id, depth):
++        assert depth == top_k == "adaptive"
++        yield dict(read(query, entity_id=entity_id), depth_mode=depth, has_more=False)
++
++    def write(claim, *, entity_id):
++        revision = 2 if claim.get("declared_revision") else 1
++        key = claim["candidate_id"] if behavior == "keep_stale" else claim["claim_key"]
++        if behavior != "omit_assertions":
++            sdk[entity_id][key] = claim
++        return dict(status="completed", entity_id=entity_id, memory_space_id="space",
++                    revision=revision, claim_key=claim["claim_key"], candidate_id=claim["candidate_id"])
++
++    client.api.recall.side_effect = recall
++    client.api.recall_pages.side_effect = recall_pages
++    client.api.write_assertion.side_effect = write
++    if behavior == "omit_assertions":
++        with pytest.raises(RuntimeError, match="Missing expected values.*AMBER17.*JADE42.*A_recall_status"):
++            run(client, top_k=top_k)
++        assert client.api.write_assertion.call_count == 3
++    elif behavior == "keep_stale":
++        with pytest.raises(RuntimeError, match="stale value"):
++            run(client, top_k=top_k)
++    else:
++        delay = 15 if top_k == "adaptive" else 0
++        report = run(client, top_k=top_k, settle_seconds=delay)
++        assert report["settle_seconds"] == delay
++        assert [c.args for c in sleep.call_args_list] == ([(15,), (15,)] if delay else [])
++        assert report["after_update"] == {"A": "JADE42", "B": "COBALT86"}
++        assert report["after_delete_A"]["A_recall_status"] == 403
++        assert report["after_delete_A"]["B"] == "COBALT86"
++    assert client.api.delete_entity.call_count == 2
++    assert not sdk
+diff --git a/scripts/tests/unit/test_basira_dispatch.py b/scripts/tests/unit/test_basira_dispatch.py
+new file mode 100644
+index 0000000..8bc4355
+--- /dev/null
++++ b/scripts/tests/unit/test_basira_dispatch.py
+@@ -0,0 +1,79 @@
++"""Offline tests for Basira's User Memory entry points."""
++
++from unittest.mock import Mock, call
++
++import pytest
++
++from client_factory import registry
++from locomo.locomo_ingestion import ingest_session as ingest_locomo
++from locomo.locomo_search import search_query
++from longmemeval.lme_ingestion import ingest_session as ingest_lme
++from utils.search_helpers import dispatch_search
++from utils.streaming import delete_user_data
++from utils.time import parse_lme_time
++
++
++def test_basira_registration(monkeypatch):
++    load = Mock()
++    monkeypatch.setattr(registry, "import_module", load)
++    assert "basira" in registry.SUPPORTED_LIBS
++    assert registry.create_client("basira") is load.return_value.BasiraClient.return_value
++    load.assert_called_once_with(".basira_client", package="client_factory")
++    load.return_value.BasiraClient.assert_called_once_with()
++
++
++def test_longmemeval_preserves_session_and_retrieval_order():
++    client = Mock()
++    session = [{"role": "user", "content": "Let's meet on Friday."}]
++    date = parse_lme_time("2023/05/20 (Sat) 02:21")
++    ingest_lme(session, date, "alice", "s1", "basira", client)
++    client.add.assert_called_once_with(
++        [{**session[0], "chat_time": "2023-05-20T02:21:00+00:00"}],
++        "alice", session_key="s1",
++    )
++
++    client.search.return_value = ["Friday", "Thursday"]
++    context, _, answer, raw = dispatch_search("basira", client, "When?", "alice", 2)
++    client.search.assert_called_once_with("When?", "alice", 2)
++    assert raw == "Friday\nThursday"
++    assert raw in context
++    assert answer is None
++
++
++def test_locomo_keeps_speaker_views_separate():
++    client = Mock()
++    metadata = {
++        "conv_idx": 1, "session_key": "session_2",
++        "session_date": "1:56 pm on 8 May, 2023 UTC",
++        "speaker_a": "A", "speaker_b": "B",
++        "speaker_a_user_id": "alice", "speaker_b_user_id": "bob",
++    }
++    session = [
++        {"speaker": "A", "text": "My photo", "blip_caption": "a red bike"},
++        {"speaker": "B", "text": "Nice!"},
++    ]
++    ingest_locomo(client, session, "basira", metadata)
++    first, second = client.add.call_args_list
++    assert (first.args[1], second.args[1]) == ("alice", "bob")
++    assert [m["role"] for m in first.args[0]] == ["user", "assistant"]
++    assert [m["role"] for m in second.args[0]] == ["assistant", "user"]
++    for request in (first, second):
++        assert request.kwargs == {"session_key": "session_2"}
++        assert "a red bike" in request.args[0][0]["content"]
++        assert all(m["chat_time"] == "2023-05-08T13:56:00+00:00" for m in request.args[0])
++
++    client.search.side_effect = [["A's view"], ["B's view"]]
++    context, _, answer, raw = search_query(client, "What?", metadata, "basira", top_k=1)
++    assert client.search.call_args_list == [call("What?", "alice", 1), call("What?", "bob", 1)]
++    assert raw == "A's view\nB's view"
++    assert context.index("A's view") < context.index("B's view")
++    assert answer is None
++
++
++def test_scoped_cleanup_surfaces_failures():
++    client = Mock(spec=["delete"])
++    assert delete_user_data("basira", client, "alice") == (True, None)
++    client.delete.assert_called_once_with("alice")
++    client.delete.side_effect = RuntimeError("cleanup failed")
++    with pytest.raises(RuntimeError, match="cleanup failed"):
++        delete_user_data("basira", client, "bob")
+diff --git a/scripts/utils/ingest_helpers.py b/scripts/utils/ingest_helpers.py
+index 3e5dd88..f32859f 100644
+--- a/scripts/utils/ingest_helpers.py
++++ b/scripts/utils/ingest_helpers.py
+@@ -56,7 +56,7 @@ class AddCallTimer:
+ _CHAT_TIME_LIBS = frozenset({
+     "memos", "everos", "mem0", "cognee", "backboard",
+     "memorylake", "viking", "memmachine", "mem9", "lcmx", "maasv", "threadatlas", "cachly",
+-    "cpersona", "excellent", "counterparts", "aimemorybook", "loom", "kyb",
++    "cpersona", "excellent", "counterparts", "aimemorybook", "loom", "kyb", "basira",
+ })
+ 
+ # ── Libs grouped by session-identification kwarg ─────────────────────────────
+@@ -64,7 +64,7 @@ _CHAT_TIME_LIBS = frozenset({
+ _CONV_ID_LIBS = frozenset({"memos", "everos"})
+ _SESSION_KEY_LIBS = frozenset({
+     "cognee", "backboard", "memorylake", "letta", "hindsight", "graphiti",
+-    "cpersona", "excellent", "counterparts", "aimemorybook", "loom", "kyb",
++    "cpersona", "excellent", "counterparts", "aimemorybook", "loom", "kyb", "basira",
+ })
+ 
+ 
+diff --git a/scripts/utils/search_helpers.py b/scripts/utils/search_helpers.py
+index 52f3cc9..b843544 100644
+--- a/scripts/utils/search_helpers.py
++++ b/scripts/utils/search_helpers.py
+@@ -238,6 +238,7 @@ DEFAULT_SEARCH_DISPATCH = {
+     "counterparts": counterparts_search,
+     "loom": generic_text_search,
+     "kyb": generic_text_search,
++    "basira": generic_text_search,
+ }
+ 
+ 
