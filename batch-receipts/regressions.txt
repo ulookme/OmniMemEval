@@ -1,0 +1,7 @@
+scripts/tests/unit/test_basira_client.py::test_mismatched_event_total_fails_before_polling[sizes0-accepted0] PASSED [ 20%]
+scripts/tests/unit/test_basira_client.py::test_mismatched_event_total_fails_before_polling[sizes1-accepted1] PASSED [ 40%]
+scripts/tests/unit/test_basira_client.py::test_mismatched_event_total_fails_before_polling[sizes2-accepted2] PASSED [ 60%]
+scripts/tests/unit/test_basira_client.py::test_mismatched_event_total_fails_before_polling[sizes3-accepted3] PASSED [ 80%]
+scripts/tests/unit/test_basira_client.py::test_long_document_split_across_requests PASSED [100%]
+
+======================= 5 passed, 35 deselected in 0.15s =======================
