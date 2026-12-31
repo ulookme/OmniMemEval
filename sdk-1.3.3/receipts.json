@@ -1,0 +1,153 @@
+{
+  "sdk_sha256": "a3d259418016c251c5fd32c2d3dbe775161467141298928b3d66a325025fc889",
+  "cases": [
+    {
+      "name": "invalid count",
+      "sent": [
+        1
+      ],
+      "mock_counts": [
+        "missing"
+      ],
+      "outcome": "batch_count_mismatch"
+    },
+    {
+      "name": "invalid count",
+      "sent": [
+        1
+      ],
+      "mock_counts": [
+        null
+      ],
+      "outcome": "batch_count_mismatch"
+    },
+    {
+      "name": "invalid count",
+      "sent": [
+        1
+      ],
+      "mock_counts": [
+        true
+      ],
+      "outcome": "batch_count_mismatch"
+    },
+    {
+      "name": "invalid count",
+      "sent": [
+        1
+      ],
+      "mock_counts": [
+        false
+      ],
+      "outcome": "batch_count_mismatch"
+    },
+    {
+      "name": "invalid count",
+      "sent": [
+        1
+      ],
+      "mock_counts": [
+        1.0
+      ],
+      "outcome": "batch_count_mismatch"
+    },
+    {
+      "name": "invalid count",
+      "sent": [
+        1
+      ],
+      "mock_counts": [
+        "1"
+      ],
+      "outcome": "batch_count_mismatch"
+    },
+    {
+      "name": "invalid count",
+      "sent": [
+        1
+      ],
+      "mock_counts": [
+        0
+      ],
+      "outcome": "batch_count_mismatch"
+    },
+    {
+      "name": "invalid count",
+      "sent": [
+        1
+      ],
+      "mock_counts": [
+        -1
+      ],
+      "outcome": "batch_count_mismatch"
+    },
+    {
+      "name": "invalid count",
+      "sent": [
+        1
+      ],
+      "mock_counts": [
+        2
+      ],
+      "outcome": "batch_count_mismatch"
+    },
+    {
+      "name": "partial",
+      "sent": [
+        2
+      ],
+      "mock_counts": [
+        1
+      ],
+      "outcome": "batch_count_mismatch"
+    },
+    {
+      "name": "offsetting",
+      "sent": [
+        3
+      ],
+      "mock_counts": [
+        2,
+        3
+      ],
+      "outcome": "batch_count_mismatch"
+    },
+    {
+      "name": "second mismatch",
+      "sent": [
+        2,
+        2
+      ],
+      "mock_counts": [
+        2,
+        1,
+        1
+      ],
+      "outcome": "batch_count_mismatch"
+    },
+    {
+      "name": "long document",
+      "sent": [
+        2,
+        1
+      ],
+      "mock_counts": [
+        2,
+        1
+      ],
+      "outcome": "ok"
+    },
+    {
+      "name": "long document with explicit upload key",
+      "sent": [
+        2,
+        2
+      ],
+      "mock_counts": [
+        2,
+        2
+      ],
+      "outcome": "ok"
+    }
+  ]
+}

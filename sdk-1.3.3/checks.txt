@@ -1,0 +1,22 @@
+SAWM / Basira Python SDK 1.3.3
+31 December 2026. Local test runner summaries. Suites overlap.
+SDK unit tests, Python 3.11.14 with httpx 0.29.0
+135 passed, 136 subtests passed in 1.86s
+SDK unit tests, Python 3.12.16 with httpx 0.28.1
+135 passed, 136 subtests passed in 1.81s
+Current SDK and documentation checks, Python 3.14.4
+137 passed, 148 subtests passed in 5.62s
+Extended site regression suite using the SDK release fixtures with the updated download links
+927 passed, 3676 subtests passed in 110.66s (0:01:50)
+JavaScript checks
+ℹ tests 54
+ℹ suites 0
+ℹ pass 54
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 117.732041
+OmniMemEval d0c1534 offline repository tests, Python 3.11.14 (includes mocked SDK tests)
+528 passed, 261 subtests passed in 9.79s
+SDK 1.3.3 tested separately with synthetic HTTP receipts. See receipts.json and 1.3.3.json.
